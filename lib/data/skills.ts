@@ -9,53 +9,53 @@ import type { Loadout } from '@/lib/types/skills';
  */
 export const loadout = {
   // Primary weapon: systems and low-level.
-  primary: ['C/C++', 'Rust', 'Assembly', 'Go', 'Bash', 'Linux'],
-  // Secondary: web and cloud.
+  primary: ['C/C++', 'Rust', 'ARMv8 Assembly', 'Bash', 'Linux', 'QEMU'],
+  // Secondary: web, data stores and what they ship with.
   secondary: [
     'TypeScript',
     'React',
     'Next.js',
     'Node.js',
-    'TailwindCSS',
+    'Tailwind CSS',
+    'WebAssembly',
     'Flask',
     'Django',
     'FastAPI',
-    'Spring Boot',
     'PostgreSQL',
     'MySQL',
-    'MongoDB',
+    'SQLite',
+    'Convex',
+    'Prisma',
     'Docker',
-    'Kubernetes',
-    'AWS',
-    'Azure',
-    'Google Cloud',
+    'GitHub Actions',
+    'Playwright',
     'Vercel',
   ],
-  // Perks: data/AI plus tools and methods.
+  // Perks: data/AI plus tools and the other languages.
   perks: [
     'Python',
-    'TensorFlow',
-    'PyTorch',
-    'Jupyter',
-    'OpenAI API',
-    'Java',
+    'ChromaDB',
+    'LangChain',
+    'MCP',
+    'Gurobi',
+    'CUDA',
+    'AVX2',
     'Git',
-    'JUnit',
     'pytest',
-    'CI/CD',
-    'Postman',
-    'Jira',
-    'Kotlin',
+    'JUnit',
+    'LaTeX',
+    'Java',
+    'SQL',
   ],
   // Wildcards: non-technical differentiators, factual, off the count of 37.
   wildcards: [
     {
-      name: 'Philosophy Minor',
-      note: 'Minor in Philosophy at the University of Calgary — formal logic and rigorous argument alongside the CS core.',
+      name: 'Teaching',
+      note: 'Head TA for our assembly course for two terms, and a Python mentor in high school before that.',
     },
     {
-      name: 'Teaching & Mentorship',
-      note: 'Head TA for CPSC 355 and a former Python mentor — turning low-level systems into things people can learn.',
+      name: 'Open Source',
+      note: 'A one-line fix in the Linux kernel, two small pull requests in Warp, and most of what is on Mission Select.',
     },
   ],
 } satisfies Loadout;

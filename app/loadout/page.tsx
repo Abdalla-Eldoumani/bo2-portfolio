@@ -5,7 +5,7 @@ import { loadout } from '@/lib/data/skills';
 export const metadata: Metadata = {
   title: 'Create a Class',
   description:
-    'Skill loadout — systems and low-level primaries, web and cloud secondaries, data/AI and tooling perks, plus two wildcards.',
+    'What I work with: systems languages first, then web and data, tools, and two wildcards.',
 };
 
 /*
@@ -19,16 +19,16 @@ export const metadata: Metadata = {
 // Presentation grouping of the perk list (data stays flat in lib/data).
 const PERK_TIERS: { label: string; names: string[] }[] = [
   {
-    label: 'PERK 1 — DATA & AI',
-    names: ['Python', 'TensorFlow', 'PyTorch', 'Jupyter', 'OpenAI API'],
+    label: 'PERK 1: DATA & AI',
+    names: ['Python', 'ChromaDB', 'LangChain', 'MCP', 'Gurobi'],
   },
   {
-    label: 'PERK 2 — TOOLING & PROCESS',
-    names: ['Git', 'JUnit', 'pytest', 'CI/CD', 'Postman', 'Jira'],
+    label: 'PERK 2: SPEED & TOOLING',
+    names: ['CUDA', 'AVX2', 'Git', 'pytest', 'JUnit', 'LaTeX'],
   },
   {
-    label: 'PERK 3 — ALSO SPEAKS',
-    names: ['Java', 'Kotlin'],
+    label: 'PERK 3: ALSO SPEAKS',
+    names: ['Java', 'SQL'],
   },
 ];
 
@@ -90,12 +90,12 @@ export default function LoadoutPage() {
 
   return (
     <ScreenShell title="Create a Class" headerRight={<AllocationMeter />}>
-      <div className="grid gap-6 lg:grid-cols-[1.2fr_1fr_0.95fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1.2fr_1fr_0.95fr]">
         {/* Column 1: PRIMARY + WILDCARDS */}
         <div className="flex flex-col gap-6">
-          <section aria-label="Primary — systems and low-level" className="panel rise" style={{ '--i': 1 } as React.CSSProperties}>
+          <section aria-label="Primary: systems and low-level" className="panel rise" style={{ '--i': 1 } as React.CSSProperties}>
             <div className="panel-header">
-              <span>PRIMARY — SYSTEMS &amp; LOW-LEVEL</span>
+              <span>PRIMARY: SYSTEMS &amp; LOW-LEVEL</span>
               <span>{String(primary.length).padStart(2, '0')}</span>
             </div>
             <div className="p-3.5">
@@ -175,9 +175,9 @@ export default function LoadoutPage() {
         </div>
 
         {/* Column 2: SECONDARY */}
-        <section aria-label="Secondary — web and cloud" className="panel rise self-start" style={{ '--i': 2 } as React.CSSProperties}>
+        <section aria-label="Secondary: web and databases" className="panel rise self-start" style={{ '--i': 2 } as React.CSSProperties}>
           <div className="panel-header">
-            <span>SECONDARY — WEB &amp; CLOUD</span>
+            <span>SECONDARY: WEB &amp; DATABASES</span>
             <span>{loadout.secondary.length}</span>
           </div>
           <div className="grid grid-cols-2 gap-2 p-3.5 sm:grid-cols-3 lg:grid-cols-2 xl:grid-cols-3">
@@ -188,9 +188,9 @@ export default function LoadoutPage() {
         </section>
 
         {/* Column 3: PERKS */}
-        <section aria-label="Perks — data, AI and tooling" className="panel rise self-start" style={{ '--i': 3 } as React.CSSProperties}>
+        <section aria-label="Perks: data, AI and tooling" className="panel rise self-start" style={{ '--i': 3 } as React.CSSProperties}>
           <div className="panel-header">
-            <span>PERKS — DATA / AI &amp; TOOLING</span>
+            <span>PERKS: DATA, AI &amp; TOOLING</span>
             <span>{loadout.perks.length}</span>
           </div>
           <div className="flex flex-col gap-1 p-3.5">
