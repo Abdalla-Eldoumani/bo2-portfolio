@@ -16,7 +16,7 @@ that shows it (screen, resume sheet, ticker, OG description) updates.
 | `skills.ts` | The loadout: primary/secondary/tactical/wildcards |
 | `navigation.ts` | The 7 destinations + the lobby item |
 | `contact.ts` | Channels, invitation line, footer colophon |
-| `about.ts` | The why-BO2 story, operator bio, capability→proof table |
+| `about.ts` | Why it looks like BO2, operator bio, capability and proof table |
 | `bio.ts` | The dossier's classified-file framing: station, origin, status, clearance, bio prose |
 | `github-fallback.ts` | The committed GitHub stats snapshot the scoreboard falls back to |
 
@@ -30,7 +30,7 @@ cast - so a shape mistake is a compile error.
 a deployment has no live link, every op ships art, every sim has a
 signature medal and three challenge tiers, navigation order ends with
 About. Editing content and its test in the same change is the convention;
-the suite is the reviewer that never sleeps.
+the suite fails if the two disagree.
 
 ## Live GitHub data
 
