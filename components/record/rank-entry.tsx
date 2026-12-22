@@ -61,7 +61,7 @@ export function RankEntry({
           <h2 className="font-display text-[19px] font-bold uppercase leading-tight text-ink sm:text-[21px]">
             {exp.role.toUpperCase()}
             {qualifier && (
-              <span className="text-ink-2"> — {qualifier}</span>
+              <span className="text-ink-2"> · {qualifier}</span>
             )}
           </h2>
           {active && (
