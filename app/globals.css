@@ -563,6 +563,7 @@ body {
 
 @media print {
   :root {
+    color-scheme: light;
     --color-scene-shadow: #fff;
     --color-scene-base: #fff;
     --color-ink: #111;
