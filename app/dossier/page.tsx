@@ -8,7 +8,7 @@ import { siteConfig } from '@/lib/site-config';
 export const metadata: Metadata = {
   title: 'Service Record',
   description:
-    'Operator dossier — identity, operator brief and training record for Abdalla Eldoumani.',
+    'Who Abdalla Eldoumani is, where he is from, and what he studied.',
 };
 
 /*
@@ -41,7 +41,7 @@ export default function DossierPage() {
         </div>
       }
     >
-      <div className="grid gap-6 md:grid-cols-2 lg:grid-cols-[380px_1fr_412px]">
+      <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[380px_1fr_412px]">
         {/* ID FILE */}
         <section aria-label="ID file" className="panel rise self-start" style={{ '--i': 1 } as React.CSSProperties}>
           <div className="panel-header">
@@ -135,7 +135,7 @@ export default function DossierPage() {
               {education.degree}
             </div>
             <div className="mt-1 font-label text-[12px] font-semibold tracking-[0.06em] text-ink-2">
-              {education.minor?.toUpperCase()} · {education.institution.toUpperCase()}
+              {education.institution.toUpperCase()}
             </div>
 
             <div className="mt-4 flex items-baseline gap-2">
