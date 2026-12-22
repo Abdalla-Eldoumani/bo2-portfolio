@@ -10,7 +10,7 @@ import { siteConfig } from "@/lib/site-config";
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${siteConfig.name} — ${siteConfig.jobTitle}. Portfolio styled as the Black Ops 2 menu system.`;
+export const alt = `${siteConfig.name}, ${siteConfig.jobTitle}. A portfolio that looks like the Black Ops 2 menus.`;
 
 export default async function OpenGraphImage() {
   const agdasima = await readFile(
