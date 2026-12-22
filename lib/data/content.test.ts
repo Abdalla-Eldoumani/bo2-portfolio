@@ -8,9 +8,9 @@ import { loadout } from '@/lib/data/skills';
 import { navigation } from '@/lib/data/navigation';
 
 describe('experience data', () => {
-  it('holds 5 roles (2026-07 resume superset) and a single education entry', () => {
+  it('holds 5 roles and an honours degree', () => {
     expect(experiences).toHaveLength(5);
-    expect(education.degree).toBeTruthy();
+    expect(education.degree).toBe('B.Sc. Honours Computer Science');
   });
 
   it('resolves the open-ended role as current (PRESENT)', () => {

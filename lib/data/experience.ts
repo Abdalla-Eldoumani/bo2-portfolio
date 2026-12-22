@@ -1,10 +1,9 @@
 import type { Experience, Education } from '@/lib/types/experience';
 
 /**
- * Experience roles + education — the rank ladder rendered as rank-up events,
- * newest first. Content follows the approved superset rule (2026-07 resume
- * sync): resume-new roles are added, site-only detail is kept. Each role
- * carries a string `insigniaId` resolved to enamel rank art in the UI.
+ * Experience roles + education: the rank ladder rendered as rank-up events,
+ * newest first. Content matches the December 2026 resume. Each role carries a
+ * string `insigniaId` resolved to enamel rank art in the UI.
  */
 export const experiences = [
   {
@@ -14,69 +13,43 @@ export const experiences = [
     duration: 'May 2026 – Present',
     type: 'Academic',
     description:
-      'Two PURE Award research projects: proactive task replication for extreme edge computing, and the AArch64 Playground — a browser-based ARMv8 emulator and visual debugger now used as a teaching aid.',
+      'Two PURE Award projects over the summer, and now an honours thesis on how well language models write ARM assembly.',
     achievements: [
-      'Model proactive task replication for extreme edge computing as a reputation-weighted MILP across unreliable devices.',
-      'Build the AArch64 Playground — a browser ARMv8 emulator and visual debugger in Rust/WebAssembly and Next.js, validated by 790+ automated tests.',
+      'Led the AArch64 Playground, the ARM emulator our assembly course uses, with Prof. Joyeeta Barai and two collaborators.',
+      'With Prof. Sara Elsayed, compared two ways of handing out copies of a task to devices that might drop it. The proposed one dropped 35% fewer tasks than the published one.',
+      'For the thesis, I test how well language models write ARM assembly by running what they write.',
     ],
-    skills: [
-      'Rust',
-      'WebAssembly',
-      'MILP Optimization',
-      'Edge Computing',
-      'Next.js',
-    ],
+    skills: ['Rust', 'WebAssembly', 'Next.js', 'Python', 'Gurobi'],
     insigniaId: 'rank-researcher',
   },
   {
     role: 'Teaching Assistant',
     company: 'University of Calgary',
     location: 'Calgary, Alberta',
-    duration: 'September 2025 – April 2026',
+    duration: 'September 2025 – December 2026',
     type: 'Academic',
     description:
-      'Head TA for CPSC 355 and tutorial lead for CPSC 413, coordinating TAs and teaching computer architecture, low-level programming, and algorithm design.',
+      'Head TA for CPSC 355 (computer architecture and ARM assembly) for two terms, after a term as a regular TA, and TA for CPSC 413 (algorithms).',
     achievements: [
-      'Head TA for 120+ students, coordinating a 5-TA team; owned assignment design and the grading workflow.',
-      'Built Gradescope autograders (Python, Docker, QEMU); authored 12 tutorial decks and 100+ practice problems.',
-      'Taught labs on computer architecture, C, and ARMv8 assembly covering memory management, register allocation, and ISA.',
-      'Led CPSC 413 tutorials on algorithm design: greedy, divide-and-conquer, dynamic programming, and NP-completeness.',
+      'Led seven TAs for about 280 students in Fall 2026, and five TAs for about 120 students the winter before.',
+      'Built the autograders in Python, Docker and QEMU, so ARM programs run and grade the same way on ordinary x86 servers.',
+      'Wrote the weekly tutorials and 100+ practice problems, and gave a lecture to about 100 students.',
+      'Ran the CPSC 413 tutorials and built an autograder that fails a solution for being too slow, even when its answers are right.',
     ],
-    skills: [
-      'Computer Architecture',
-      'C Programming',
-      'ARMv8 Assembly',
-      'Autograders',
-      'Algorithm Design',
-      'Teaching',
-      'Debugging',
-      'Code Review',
-      'Mentorship',
-    ],
+    skills: ['ARMv8 Assembly', 'C', 'Python', 'Docker', 'QEMU', 'Autograders', 'Teaching'],
     insigniaId: 'rank-instructor',
   },
   {
     role: 'AI Training Specialist',
     company: 'Outlier',
     location: 'Remote, Canada',
-    duration: 'October 2024 - September 2025',
+    duration: 'October 2024 – October 2025',
     type: 'Remote',
-    description:
-      'Evaluating and improving AI model performance through systematic analysis of code generation quality and algorithmic solutions.',
+    description: 'Graded AI-written Python.',
     achievements: [
-      'Evaluated AI-generated Python code across 500+ dual-response scenarios, analyzing algorithm efficiency and optimization.',
-      'Tested AI solutions for functional correctness and performance, documenting comparative analysis with technical feedback.',
-      'Identified bugs and optimization opportunities in diverse programming tasks including data structures and algorithms.',
+      'Compared 500+ pairs of AI-written Python answers for correctness and efficiency, and wrote up which one was better and why.',
     ],
-    skills: [
-      'Python',
-      'AI Evaluation',
-      'Algorithm Analysis',
-      'Code Review',
-      'Performance Testing',
-      'Technical Documentation',
-      'Quality Assurance',
-    ],
+    skills: ['Python', 'Code Review', 'Algorithms'],
     insigniaId: 'rank-specialist',
   },
   {
@@ -85,22 +58,12 @@ export const experiences = [
     location: 'Remote, Canada',
     duration: 'July 2024 – September 2024',
     type: 'Fellowship',
-    description:
-      'Intensive software engineering fellowship focusing on AI projects, hackathons, and scalable platform development.',
+    description: 'A summer of weekend hackathons and a capstone app.',
     achievements: [
-      'Built and deployed 5 AI-powered applications using Python and Docker, completing intensive hackathons with teams.',
-      'Developed a capstone project serving 1,000+ users using React.js, TypeScript, and modern web frameworks.',
+      'Shipped 5 AI applications in Python and Docker over five weekend hackathons.',
+      'Built the capstone web app in React and TypeScript, which reached 1,000+ users.',
     ],
-    skills: [
-      'Python',
-      'Docker',
-      'React.js',
-      'TypeScript',
-      'Machine Learning',
-      'Team Leadership',
-      'Agile Development',
-      'Rapid Prototyping',
-    ],
+    skills: ['Python', 'Docker', 'React', 'TypeScript'],
     insigniaId: 'rank-fellow',
   },
   {
@@ -109,34 +72,25 @@ export const experiences = [
     location: 'Riyadh, Saudi Arabia',
     duration: 'July 2021 – July 2022',
     type: 'Mentorship',
-    description:
-      'Led comprehensive Python programming mentorship program for high school students, focusing on practical application and collaborative learning.',
+    description: 'Weekly Python workshops for high school students.',
     achievements: [
-      'Led programming workshops for 30+ high school students, teaching Python fundamentals and algorithm implementation.',
-      'Designed hands-on coding exercises and project-based assignments improving student programming confidence.',
+      'Taught Python to 30+ high school students, starting from the basics and working up to data structures and simple algorithms.',
+      'Helped them build their own projects.',
     ],
-    skills: [
-      'Python',
-      'Teaching',
-      'Curriculum Development',
-      'Workshop Facilitation',
-      'Mentorship',
-      'Algorithm Design',
-    ],
+    skills: ['Python', 'Teaching'],
     insigniaId: 'rank-mentor',
   },
 ] satisfies readonly Experience[];
 
 export const education = {
-  degree: 'B.Sc. Computer Science',
-  minor: 'Minor in Philosophy',
+  degree: 'B.Sc. Honours Computer Science',
   institution: 'University of Calgary',
   location: 'Calgary, Alberta',
   duration: 'Sep 2022 – Jun 2027',
   gpa: '3.6/4.0',
   honors: "Dean's List (2023-2024, 2024-2025)",
   description:
-    'Comprehensive computer science education with philosophical foundations, focusing on low-level systems, algorithms, and software engineering principles.',
+    'Honours computer science, with a thesis on how well language models write ARM assembly.',
   highlights: [
     'Computing Machinery I & II (C, ARMv8 Assembly, Computer Architecture, Embedded Systems)',
     'Principles of Operating Systems, Design & Analysis of Algorithms, Data Structures & Algorithms',

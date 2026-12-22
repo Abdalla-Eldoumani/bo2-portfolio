@@ -21,7 +21,6 @@ export interface Experience {
 
 export interface Education {
   degree: string;
-  minor?: string;
   institution: string;
   location: string;
   duration: string;
