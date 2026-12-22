@@ -45,16 +45,16 @@ const mono = localFont({
 });
 
 const description =
-  "Software developer working from registers to React — systems, compilers, kernels and full-stack web. A portfolio styled as the Black Ops 2 menu system, every pixel original.";
+  "Twenty projects, from an operating system kernel to web apps, on a portfolio that looks like the Black Ops 2 menus. Each project comes with a small game.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name} — ${siteConfig.jobTitle}`,
+    default: `${siteConfig.name}, ${siteConfig.jobTitle}`,
     template: `%s | ${siteConfig.name}`,
   },
   description,
-  applicationName: `${siteConfig.name} — Portfolio`,
+  applicationName: `${siteConfig.name}, Portfolio`,
   authors: [{ name: siteConfig.name, url: siteConfig.url }],
   creator: siteConfig.name,
   keywords: [
@@ -74,16 +74,16 @@ export const metadata: Metadata = {
   ],
   alternates: { canonical: "/" },
   openGraph: {
-    title: `${siteConfig.name} — ${siteConfig.jobTitle}`,
+    title: `${siteConfig.name}, ${siteConfig.jobTitle}`,
     description,
     url: siteConfig.url,
-    siteName: `${siteConfig.name} — Portfolio`,
+    siteName: `${siteConfig.name}, Portfolio`,
     type: "website",
     locale: "en_CA",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name} — ${siteConfig.jobTitle}`,
+    title: `${siteConfig.name}, ${siteConfig.jobTitle}`,
     description,
   },
   robots: {
@@ -137,9 +137,9 @@ const graphLd = {
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
       url: siteConfig.url,
-      name: `${siteConfig.name} — Portfolio`,
+      name: `${siteConfig.name}, Portfolio`,
       description:
-        "A software developer portfolio styled as the Black Ops 2 menu system. Every asset original.",
+        "A software developer's portfolio that looks like the Black Ops 2 menus, with no game assets in it.",
       publisher: { "@id": `${siteConfig.url}/#person` },
     },
   ],
