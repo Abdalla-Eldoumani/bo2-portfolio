@@ -34,7 +34,7 @@ export const contact = {
   ],
   colophon: {
     originalWork:
-      "Inspired by the Black Ops 2 menu UI · Not affiliated with Activision or Treyarch. Every asset original, designed and built in-project.",
+      "Inspired by the Black Ops 2 menu UI · Not affiliated with Activision or Treyarch. All the art is original.",
     builtWith: "Built with Next.js, React, and Tailwind CSS. Copyright 2026.",
   },
 } satisfies Contact;
