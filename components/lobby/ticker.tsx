@@ -27,8 +27,8 @@ export async function Ticker() {
   const facts = [
     ...(pushed ? [pushed] : []),
     "DEAN'S LIST 2023–24 + 2024–25",
-    'HEAD TA, CPSC 355',
-    `${education.degree.toUpperCase()} + PHILOSOPHY MINOR, UCALGARY`,
+    'HEAD TA FOR CPSC 355 IN 2026',
+    `${education.degree.toUpperCase()}, UCALGARY`,
     'TWO PURE RESEARCH AWARDS',
     `${projects.length} OPS ON ROTATION`,
   ];
