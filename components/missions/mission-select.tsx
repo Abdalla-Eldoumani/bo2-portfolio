@@ -59,7 +59,7 @@ function MapArt({
         className={`hatch ${h} flex items-center justify-center border-b border-white/10`}
       >
         <span className="px-3 text-center font-mono text-[10px] tracking-[0.08em] text-ink-3">
-          [ {MAP_NAMES[project.name] ?? 'OP'} — AWAITING VISUAL FEED ]
+          [ {MAP_NAMES[project.name] ?? 'OP'} · AWAITING VISUAL FEED ]
         </span>
       </div>
     );
@@ -121,7 +121,7 @@ function Brief({
         {nextChallenge && (
           <p className="mt-2 font-mono text-[10px] tracking-[0.08em] text-ink-3">
             NEXT CHALLENGE: {nextChallenge.name}{' '}
-            {nextChallenge.tier.toUpperCase()} — {nextChallenge.detail}
+            {nextChallenge.tier.toUpperCase()}: {nextChallenge.detail}
           </p>
         )}
 
