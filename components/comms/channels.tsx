@@ -16,7 +16,7 @@ const CHANNELS = [
   {
     id: 'email',
     glyph: '@',
-    name: 'EMAIL — PRIMARY UPLINK',
+    name: 'EMAIL · PRIMARY UPLINK',
     value: siteConfig.email.toUpperCase(),
     href: `mailto:${siteConfig.email}`,
     action: '↵ TRANSMIT',
