@@ -19,7 +19,7 @@ const KEY = 'bo2-boot-done';
 const BEATS = [
   'ESTABLISHING UPLINK…',
   'AUTHENTICATING OPERATOR… OK',
-  'LOBBY FOUND — CONNECTING',
+  'LOBBY FOUND · CONNECTING',
 ];
 
 export function BootIn() {
