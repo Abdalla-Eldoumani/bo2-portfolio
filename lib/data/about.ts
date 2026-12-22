@@ -53,5 +53,5 @@ export const siteSpec = [
   'Next.js App Router · React · Tailwind CSS, every screen statically rendered',
   'All art original SVG: scene layers, rank emblems, map previews, the portrait',
   'Fonts self-hosted (OFL) · no trackers · no analytics',
-  'Keyboard-first: every hint in the bottom bar is a real handler',
+  'Every key shown in the bottom bar works',
 ] as const;
