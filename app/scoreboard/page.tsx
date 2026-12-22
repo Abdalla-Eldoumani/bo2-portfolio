@@ -147,6 +147,7 @@ export default async function ScoreboardPage() {
                 const verb = VERBS[event.type] ?? 'TRANSMIT';
                 const [owner, repo] = event.repo.split('/');
                 const starred = verb === 'STARRED';
+                const age = timeAgo(event.createdAt, stats.syncedAt);
                 return (
                   <li
                     key={event.id}
@@ -179,7 +180,7 @@ export default async function ScoreboardPage() {
                       <span className="text-ink">{repo}</span>
                     </a>
                     <span className="shrink-0 font-mono text-[10px] uppercase text-ink-3">
-                      {timeAgo(event.createdAt, stats.syncedAt)} ago
+                      {age === 'just now' ? age : `${age} ago`}
                     </span>
                   </li>
                 );
