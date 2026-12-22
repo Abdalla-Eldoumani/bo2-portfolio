@@ -11,7 +11,7 @@ import { formatSynced } from '@/lib/utils/format-synced';
 export const metadata: Metadata = {
   title: 'Scoreboard',
   description:
-    'Live GitHub telemetry — career totals and recent public activity.',
+    'My GitHub numbers and the latest public activity, live.',
 };
 
 /*
@@ -61,17 +61,17 @@ export default async function ScoreboardPage() {
         </span>
       }
     >
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,600px)_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,600px)_1fr]">
         {/* MATCH RESULTS */}
         <section aria-label="Match results" className="panel rise self-start" style={{ '--i': 1 } as React.CSSProperties}>
           <div className="panel-header">
-            <span>MATCH RESULTS — CAREER TOTALS</span>
+            <span>MATCH RESULTS</span>
             <span>@{siteConfig.callsign.toUpperCase()}</span>
           </div>
           <div className="p-3.5">
             {/* Scoreboard table: header + the self-row highlight. */}
             <div
-              className="grid grid-cols-[1fr_repeat(4,minmax(52px,72px))] gap-x-2 border-b border-white/[0.08] px-2 pb-1.5 font-label text-[10px] font-semibold tracking-[0.1em] text-ink-3"
+              className="grid grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))] sm:grid-cols-[1fr_repeat(4,minmax(52px,72px))] gap-x-2 border-b border-white/[0.08] px-2 pb-1.5 font-label text-[10px] font-semibold tracking-[0.1em] text-ink-3"
               aria-hidden="true"
             >
               <span>PLAYER</span>
@@ -81,7 +81,7 @@ export default async function ScoreboardPage() {
               <span className="text-right">STARS</span>
             </div>
             <div
-              className="grid grid-cols-[1fr_repeat(4,minmax(52px,72px))] items-center gap-x-2 border-l-4 border-orange-fill px-2 py-2"
+              className="grid grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))] sm:grid-cols-[1fr_repeat(4,minmax(52px,72px))] items-center gap-x-2 border-l-4 border-orange-fill px-2 py-2"
               style={{ background: 'rgba(255,150,0,0.18)' }}
             >
               <span className="truncate font-display text-[17px] font-bold uppercase text-ink">
@@ -116,7 +116,7 @@ export default async function ScoreboardPage() {
               ))}
             </div>
 
-            <div className="mt-4 flex items-center justify-between gap-3 border-t border-white/[0.08] pt-3">
+            <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-white/[0.08] pt-3">
               <span className="font-mono text-[10px] tracking-[0.06em] text-ink-3">
                 LAST SYNC {formatSynced(stats.syncedAt).toUpperCase()} ·{' '}
                 {live ? 'SOURCE: LIVE API' : 'SOURCE: COMMITTED SNAPSHOT'}
@@ -129,7 +129,7 @@ export default async function ScoreboardPage() {
         {/* KILLFEED */}
         <section aria-label="Recent activity" className="panel rise self-start" style={{ '--i': 2 } as React.CSSProperties}>
           <div className="panel-header">
-            <span>KILLFEED — RECENT ACTIVITY</span>
+            <span>KILLFEED: RECENT ACTIVITY</span>
             <span>{stats.recent.length} EVENTS</span>
           </div>
           {stats.recent.length === 0 ? (
