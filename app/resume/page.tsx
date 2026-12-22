@@ -18,7 +18,7 @@ import { getProjectByName } from '@/lib/data/projects';
   must not leak onto the sheet.
 */
 
-const description = `The full service record — experience, education, projects and technical loadout for ${siteConfig.name}, ${siteConfig.jobTitle.toLowerCase()}. Read it here or print the PDF.`;
+const description = `${siteConfig.name}'s resume. Read it here, print it, or download the PDF.`;
 
 export const metadata: Metadata = {
   title: 'Resume',
@@ -39,14 +39,14 @@ const P_INK2 = '#454f57';
 const P_HEAD = '#b4640a'; // print-safe warm head color
 const P_RULE = '#d8d5cd';
 
-const RESUME_PROJECTS = ['Peregrine', 'Qala', 'Rust HTTP Server', 'AEOS — Educational OS']
+const RESUME_PROJECTS = ['AArch64 Playground', 'Peregrine', 'AEOS', 'Qala']
   .map((n) => getProjectByName(n))
   .filter((p): p is NonNullable<typeof p> => Boolean(p));
 
 function SectionHead({ children }: { children: React.ReactNode }) {
   return (
     <h2
-      className="mb-2 mt-6 border-b-2 pb-1 font-display text-[17px] font-bold uppercase tracking-[0.02em] first:mt-0"
+      className="mb-2 border-b-2 pb-1 font-display text-[17px] font-bold uppercase tracking-[0.02em]"
       style={{ color: P_HEAD, borderColor: P_HEAD }}
     >
       {children}
@@ -61,7 +61,7 @@ export default function ResumePage() {
       <main
         id="main-content"
         tabIndex={-1}
-        className="mx-auto flex min-h-dvh w-full max-w-[1180px] flex-col gap-6 px-4 pb-24 pt-16 sm:px-6 lg:flex-row lg:items-start lg:px-9 lg:pt-[72px] print:block print:p-0"
+        className="mx-auto flex min-h-dvh w-full max-w-[1180px] flex-col gap-6 px-4 pb-24 pt-24 sm:px-6 lg:flex-row lg:items-start lg:px-9 lg:pt-[104px] print:block print:p-0"
       >
         {/* Visible back control — /resume has no hint bar, so the escape
             route gets a real on-screen button (screen only). */}
@@ -93,7 +93,7 @@ export default function ResumePage() {
               >
                 FILE SR-0427
                 <br />
-                2026-07
+                2026-12
               </div>
             </div>
             <p
@@ -112,7 +112,7 @@ export default function ResumePage() {
             <SectionHead>Education</SectionHead>
             <div className="flex flex-wrap items-baseline justify-between gap-x-4">
               <h3 className="text-[14.5px] font-medium">
-                {education.degree}, {education.minor} — {education.institution}
+                {education.degree}, {education.institution}
               </h3>
               <span className="font-mono text-[10.5px]" style={{ color: P_INK2 }}>
                 EXPECTED JUN 2027
@@ -124,14 +124,14 @@ export default function ResumePage() {
           </section>
 
           {/* EXPERIENCE */}
-          <section aria-label="Work experience">
+          <section aria-label="Work experience" className="mt-6 print:mt-4">
             <SectionHead>Work Experience</SectionHead>
             <div className="flex flex-col gap-4">
               {experiences.map((role) => (
                 <article key={role.role + role.company} data-resume-entry>
                   <div className="flex flex-wrap items-baseline justify-between gap-x-4">
                     <h3 className="text-[14.5px] font-medium">
-                      {role.role} — {role.company}
+                      {role.role}, {role.company}
                     </h3>
                     <span
                       className="font-mono text-[10.5px] uppercase"
@@ -141,7 +141,7 @@ export default function ResumePage() {
                     </span>
                   </div>
                   <ul className="mt-1 flex flex-col gap-1">
-                    {role.achievements.slice(0, 3).map((a) => (
+                    {role.achievements.map((a) => (
                       <li
                         key={a}
                         className="flex gap-2 text-[13px] leading-snug"
@@ -160,7 +160,7 @@ export default function ResumePage() {
           </section>
 
           {/* PROJECTS */}
-          <section aria-label="Projects">
+          <section aria-label="Projects" className="mt-6 print:mt-4">
             <SectionHead>Projects</SectionHead>
             <ul className="flex flex-col gap-1.5">
               {RESUME_PROJECTS.map((p) => (
@@ -173,14 +173,14 @@ export default function ResumePage() {
                   <span className="font-medium" style={{ color: P_INK }}>
                     {p.name}
                   </span>{' '}
-                  ({p.tech.slice(0, 3).join(', ')}) — {p.metrics ?? p.description}
+                  ({p.tech.slice(0, 3).join(', ')}): {p.description}
                 </li>
               ))}
             </ul>
           </section>
 
           {/* SKILLS */}
-          <section aria-label="Skills" data-resume-entry>
+          <section aria-label="Skills" data-resume-entry className="mt-6 print:mt-4">
             <SectionHead>Skills</SectionHead>
             <div className="flex flex-col gap-1 text-[13px]" style={{ color: P_INK2 }}>
               <p>
@@ -191,7 +191,7 @@ export default function ResumePage() {
               </p>
               <p>
                 <span className="font-medium" style={{ color: P_INK }}>
-                  Web &amp; Cloud:
+                  Web &amp; Databases:
                 </span>{' '}
                 {loadout.secondary.join(', ')}
               </p>
@@ -208,7 +208,7 @@ export default function ResumePage() {
         {/* EXPORT rail (screen only) */}
         <aside
           data-print-hide
-          className="panel panel-floating w-full max-w-[780px] shrink-0 lg:sticky lg:top-[72px] lg:w-[300px]"
+          className="panel panel-floating w-full max-w-[780px] shrink-0 lg:sticky lg:top-[104px] lg:w-[300px]"
         >
           <div className="panel-header">
             <span>EXPORT</span>
