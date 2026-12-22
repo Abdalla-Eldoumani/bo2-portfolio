@@ -7,7 +7,7 @@ import { projects } from '@/lib/data/projects';
 export const metadata: Metadata = {
   title: 'Mission Select',
   description:
-    'Deployed projects — systems, performance, web and AI operations with live deployments and source.',
+    'Twenty projects, with source and live links where they have them. Each one comes with a small game.',
 };
 
 export default function MissionsPage() {
