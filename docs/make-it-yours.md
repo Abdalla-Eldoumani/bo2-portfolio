@@ -55,8 +55,8 @@ npm run typecheck && npm run lint && npm run test && npm run build
 Then the manual pass: every hint-bar key does what it advertises, games
 stay contained (arrows in a sim must never move the menus; one ESC exits
 only the sim), the resume prints as one Letter page, and the 404 degrades
-to sepia. If you keep the theme, keep the honesty - that is the part
-people feel.
+to sepia. If you keep the theme, write your own
+facts into it.
 
 ## Attribution
 
