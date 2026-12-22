@@ -27,10 +27,10 @@ export const contact = {
   invitation: [
     {
       text:
-        "Open to new-grad and full-time roles (graduating June 2027) and conversations about systems, performance, and the web. The fastest way to reach me is ",
+        "I graduate in June 2027 and I'm looking for a new grad software role. The fastest way to reach me is ",
     },
     { em: "email" },
-    { text: " — I read and reply to every message." },
+    { text: ". I read and reply to every message." },
   ],
   colophon: {
     originalWork:
