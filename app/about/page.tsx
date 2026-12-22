@@ -5,7 +5,7 @@ import { whyIntel, operatorBio, qualifications, siteSpec } from '@/lib/data/abou
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Why this portfolio looks like the Black Ops 2 menu system — a love letter to one of the best game UIs ever shipped, rebuilt from scratch with zero game assets.',
+    'Why this portfolio looks like the Black Ops 2 menus, and what it is built from.',
   alternates: { canonical: '/about' },
 };
 
@@ -49,7 +49,7 @@ export default function AboutPage() {
         </span>
       }
     >
-      <div className="grid gap-6 lg:grid-cols-[minmax(0,640px)_1fr]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,640px)_1fr]">
         <div className="flex flex-col gap-6">
           <section aria-label="Why this portfolio exists" className="panel rise" style={{ '--i': 1 } as React.CSSProperties}>
             <div className="panel-header">
