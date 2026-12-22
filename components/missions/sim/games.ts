@@ -56,8 +56,8 @@ export const SIM_META: Record<string, SimMeta> = {
   peregrine: {
     title: 'FALCON DASH',
     brief:
-      'Hold to climb, release to dive. Thread the gates — the small center ring is FUSED and worth double. Thermals bend the line, and a chain of gates charges OVERSPEED.',
-    controls: 'HOLD SPACE / HOLD POINTER — CLIMB',
+      'Hold to climb, release to dive. Thread the gates. The small center ring is FUSED and worth double. Thermals bend the line, and a chain of gates charges OVERSPEED.',
+    controls: 'HOLD SPACE / HOLD POINTER: CLIMB',
     roundS: 25,
     bands: [18, 34],
     veteran: 'TIGHTER GATES, FASTER AIR',
@@ -65,8 +65,8 @@ export const SIM_META: Record<string, SimMeta> = {
   aeos: {
     title: 'KERNEL BOOT',
     brief:
-      'Commit each boot stage inside the window — dead center chains an OVERCLOCK multiplier. Service IRQs in the green. Past the eighth stage, userspace pays double.',
-    controls: '↵ / TAP — COMMIT STAGE',
+      'Commit each boot stage inside the window. Dead center chains an OVERCLOCK multiplier. Service IRQs in the green. Past the eighth stage, userspace pays double.',
+    controls: '↵ / TAP: COMMIT STAGE',
     roundS: 20,
     bands: [14, 28],
     veteran: 'NARROW WINDOWS, HOT IRQS',
@@ -74,8 +74,8 @@ export const SIM_META: Record<string, SimMeta> = {
   'aarch64-playground': {
     title: 'SINGLE STEP',
     brief:
-      'Retire each instruction in the execute slot. Branches reverse the fetch direction, and a load stalls its dependent use — wait one beat for the INTERLOCK. Long chains go dual-issue.',
-    controls: '↵ / TAP — RETIRE',
+      'Retire each instruction in the execute slot. Branches reverse the fetch direction, and a load stalls its dependent use, so wait one beat for the INTERLOCK. Long chains go dual-issue.',
+    controls: '↵ / TAP: RETIRE',
     roundS: 22,
     bands: [15, 30],
     veteran: 'HOT PIPELINE, MORE HAZARDS',
@@ -83,7 +83,7 @@ export const SIM_META: Record<string, SimMeta> = {
   qala: {
     title: 'EFFECT CHECK',
     brief:
-      'The compiler asks: is this expression pure, or does it do io? Tiers climb to deceptive names where the body is the truth. Streaks run the optimizer — compressed travel, double points.',
+      'The compiler wants to know if this expression is pure or does io. Tiers climb to deceptive names where the body is the truth. Streaks run the optimizer for compressed travel and double points.',
     controls: '← PURE · → IO (TAP LEFT / RIGHT)',
     roundS: 20,
     bands: [16, 30],
@@ -93,7 +93,7 @@ export const SIM_META: Record<string, SimMeta> = {
     title: 'LOAD BALANCER',
     brief:
       'Serve the queues and hold p99 under 10ms. Bursts are telegraphed, serving a lane twice in a beat is a cache hit, and 24 deep trips the circuit breaker. 40 served scales out a fourth node.',
-    controls: '← ↓ → (↑ NODE 4) / TAP A LANE — SERVE',
+    controls: '← ↓ → (↑ NODE 4) / TAP A LANE: SERVE',
     roundS: 25,
     bands: [60, 100],
     veteran: 'HEAVY TRAFFIC, TOUCHY BREAKERS',
@@ -102,7 +102,7 @@ export const SIM_META: Record<string, SimMeta> = {
     title: 'REDACTION PASS',
     brief:
       'Stamp every SECRET line the scanner touches. Ink is a budget, hollow markers are decoys that come back DECLASSIFIED, and page three splits the dossier into two columns.',
-    controls: '↵ / TAP — STAMP · SPLIT: ← LEFT → RIGHT',
+    controls: '↵ / TAP: STAMP · SPLIT: ← LEFT → RIGHT',
     roundS: 22,
     bands: [14, 26],
     veteran: 'FAST SCANNER, THIN INK',
@@ -111,7 +111,7 @@ export const SIM_META: Record<string, SimMeta> = {
     title: 'DIG SITE',
     brief:
       'Artifacts are buried in the grid. Sonar pings expand fast when you are close, dug tiles silt back up, and signal jams mask the heat. Extract clean for the bonus.',
-    controls: 'ARROWS + ↵ / TAP A TILE — DIG',
+    controls: 'ARROWS + ↵ / TAP A TILE: DIG',
     roundS: 22,
     bands: [9, 18],
     veteran: 'FAST SILT, LONG JAMS',
@@ -119,8 +119,8 @@ export const SIM_META: Record<string, SimMeta> = {
   'budget-buddy': {
     title: 'MARKET RUN',
     brief:
-      'One ticker, one position. Headlines telegraph the next move, volatility regimes rotate, and every trade costs a fee. Hold SPACE for 2× leverage — it cuts both ways.',
-    controls: '↵ / TAP — BUY / SELL · HOLD SPACE — LEV ×2',
+      'One ticker, one position. Headlines telegraph the next move, volatility regimes rotate, and every trade costs a fee. Hold SPACE for 2× leverage, which cuts both ways.',
+    controls: '↵ / TAP: BUY / SELL · HOLD SPACE: LEV ×2',
     roundS: 25,
     bands: [15, 35],
     veteran: 'WILD TAPE, FAT FEES',
@@ -128,8 +128,8 @@ export const SIM_META: Record<string, SimMeta> = {
   lattice: {
     title: 'DOMAIN COLLAPSE',
     brief:
-      'Every variable holds a domain. Eliminate the values its constraint forbids — a domain of one locks, and ALL-DIFF marks that value teal in every other row. Reach fixpoint before the search clock backtracks.',
-    controls: '← → ↑ ↓ MOVE · ↵ / TAP — ELIMINATE',
+      'Every variable holds a domain. Eliminate the values its constraint forbids. A domain of one locks, and ALL-DIFF marks that value teal in every other row. Reach fixpoint before the search clock backtracks.',
+    controls: '← → ↑ ↓ MOVE · ↵ / TAP: ELIMINATE',
     roundS: 25,
     bands: [28, 50],
     veteran: 'SHORT SEARCH CLOCK',
@@ -137,8 +137,8 @@ export const SIM_META: Record<string, SimMeta> = {
   whittle: {
     title: 'PRUNING PASS',
     brief:
-      'The enumerator streams candidate programs against the spec. Kill anything that contradicts an example — and any duplicate of a kept program. Whatever crosses the keep line joins the set.',
-    controls: '↵ / TAP — KILL · LET IT RISE — KEEP',
+      'The enumerator streams candidate programs against the spec. Kill anything that contradicts an example, and any duplicate of a kept program. Whatever crosses the keep line joins the set.',
+    controls: '↵ / TAP: KILL · LET IT RISE: KEEP',
     roundS: 24,
     bands: [18, 36],
     veteran: 'HOT ENUMERATOR, BIG SURGES',
@@ -147,7 +147,7 @@ export const SIM_META: Record<string, SimMeta> = {
     title: 'POSTERIOR HUNT',
     brief:
       'Noisy samples rain in around a hidden value. Keep your belief band on it: every inference tick pays for tight-and-right and nothing for tight-and-wrong. It drifts, then it jumps regimes.',
-    controls: '← → / TAP — MOVE BAND · HOLD SPACE / POINTER — TIGHTEN',
+    controls: '← → / TAP: MOVE BAND · HOLD SPACE / POINTER: TIGHTEN',
     roundS: 25,
     bands: [16, 30],
     veteran: 'HEAVY TAILS, RESTLESS REGIMES',
@@ -155,8 +155,8 @@ export const SIM_META: Record<string, SimMeta> = {
   'regex-fsm': {
     title: 'STATE RUNNER',
     brief:
-      'You are the automaton. Pick the arc that consumes each tape symbol and keep the run alive — the accept state cashes the whole word. When no arc matches, λ is the move.',
-    controls: '↑ → ↓ / TAP AN ARC — TRANSITION',
+      'You are the automaton. Pick the arc that consumes each tape symbol and keep the run alive. The accept state cashes the whole word. When no arc matches, λ is the move.',
+    controls: '↑ → ↓ / TAP AN ARC: TRANSITION',
     roundS: 22,
     bands: [18, 34],
     veteran: 'THREE ARCS FROM THE START',
@@ -164,8 +164,8 @@ export const SIM_META: Record<string, SimMeta> = {
   qalam: {
     title: 'FLOOD FILL',
     brief:
-      'Seed a flood fill inside the target region and it spreads on its own. The scanline sweep repaints anything half-painted — finish before the beam lands or lose the frame.',
-    controls: 'ARROWS + ↵ / TAP A CELL — SEED FILL',
+      'Seed a flood fill inside the target region and it spreads on its own. The scanline sweep repaints anything half-painted, so finish before the beam lands or lose the frame.',
+    controls: 'ARROWS + ↵ / TAP A CELL: SEED FILL',
     roundS: 24,
     bands: [16, 32],
     veteran: 'INTERLACED FROM FRAME ONE',
@@ -173,7 +173,7 @@ export const SIM_META: Record<string, SimMeta> = {
   'cloud-practitioner-prep': {
     title: 'CLOUD TRIAGE',
     brief:
-      'True or false, fast. Three right calls master a domain and retire its cards — one wrong call resets its meter. Master all four for the READY SIGNAL and the deck reshuffles at double points.',
+      'True or false, fast. Three right calls master a domain and retire its cards. One wrong call resets its meter. Master all four for the READY SIGNAL and the deck reshuffles at double points.',
     controls: '← FALSE · → TRUE (TAP LEFT / RIGHT)',
     roundS: 22,
     bands: [16, 32],
@@ -182,8 +182,8 @@ export const SIM_META: Record<string, SimMeta> = {
   deadzone: {
     title: 'HORDE PROTOCOL',
     brief:
-      'The weapon aims itself — the footwork is yours. Kills level the build (fire rate, twin shot, pierce), waves thicken the tide, brutes soak three rounds. SPACE spends the bomb, ↵ spends the freeze. Getting caught costs points and the chain.',
-    controls: 'ARROWS / HOLD POINTER — MOVE · SPACE — BOMB · ↵ — FREEZE',
+      'The weapon aims itself and the footwork is yours. Kills level the build (fire rate, twin shot, pierce), waves thicken the tide, brutes soak three rounds. SPACE spends the bomb, ↵ spends the freeze. Getting caught costs points and the chain.',
+    controls: 'ARROWS / HOLD POINTER: MOVE · SPACE: BOMB · ↵: FREEZE',
     roundS: 25,
     bands: [45, 90],
     veteran: 'THICK TIDE, EARLY BRUTES',
@@ -191,7 +191,7 @@ export const SIM_META: Record<string, SimMeta> = {
   'qemu-mcp-server': {
     title: 'SNAPSHOT',
     brief:
-      'Three guests grind tasks; all of them will glitch, crash and reboot from zero. Snapshot a clean state and a rollback saves the work — an image taken mid-glitch is corrupted and crashes the guest again. Watch the flicker.',
+      'Three guests grind tasks; all of them will glitch, crash and reboot from zero. Snapshot a clean state and a rollback saves the work. An image taken mid-glitch is corrupted and crashes the guest again. Watch the flicker.',
     controls: '← → SELECT · ↵ SNAPSHOT · ↓ ROLLBACK (TAP TOP / BOTTOM OF A GUEST)',
     roundS: 24,
     bands: [18, 34],
@@ -200,7 +200,7 @@ export const SIM_META: Record<string, SimMeta> = {
   'bindiff-mcp': {
     title: 'BIN DIFF',
     brief:
-      'Two builds, one symbol line. Call SAME or DRIFT before the window closes: sizes creep, addresses shift a nibble, symbols pick up lookalike glyphs — and the stripped wave takes the names away entirely. False positives cost.',
+      'Two builds, one symbol line. Call SAME or DRIFT before the window closes: sizes creep, addresses shift a nibble, symbols pick up lookalike glyphs, and the stripped wave takes the names away entirely. False positives cost.',
     controls: '← SAME · → DRIFT (TAP LEFT / RIGHT)',
     roundS: 22,
     bands: [16, 30],
@@ -209,8 +209,8 @@ export const SIM_META: Record<string, SimMeta> = {
   'worm-protocol': {
     title: 'WORM PROTOCOL',
     brief:
-      'Recovered from a classified archive: an ARM64 worm loose on a wrapped network. Eat the data packets, take the slow-mo and shrink pickups, and mind your own tail — the edges forgive, the tail never does. Three lives.',
-    controls: 'ARROWS / TAP A DIRECTION — STEER',
+      'Recovered from a classified archive: an ARM64 worm loose on a wrapped network. Eat the data packets, take the slow-mo and shrink pickups, and mind your own tail. The edges forgive and the tail doesn\'t. Three lives.',
+    controls: 'ARROWS / TAP A DIRECTION: STEER',
     roundS: 25,
     bands: [12, 24],
     veteran: 'TWO LIVES, HOT WIRE',
@@ -218,8 +218,8 @@ export const SIM_META: Record<string, SimMeta> = {
   dsav: {
     title: 'SORT SPRINT',
     brief:
-      'You are the comparator. The scan lights each adjacent pair — call KEEP or SWAP before the window closes, and a clean array locks green. Two arrays in, the MERGE WAVE deals sorted halves and your buttons become "take a head". Comparing, swapping, sorted: the visualizer colors, played live.',
-    controls: '← KEEP · → SWAP — MERGE: ← → TAKE A HEAD (TAP A SIDE)',
+      'You are the comparator. The scan lights each adjacent pair. Call KEEP or SWAP before the window closes, and a clean array locks green. Two arrays in, the MERGE WAVE deals sorted halves and your buttons become "take a head".',
+    controls: '← KEEP · → SWAP · MERGE: ← → TAKE A HEAD (TAP A SIDE)',
     roundS: 24,
     bands: [24, 45],
     veteran: 'SHORT WINDOWS, BIGGER ARRAYS',
@@ -227,8 +227,8 @@ export const SIM_META: Record<string, SimMeta> = {
   termpilot: {
     title: 'WAIT FOR',
     brief:
-      'A live terminal scrolls; the brief posts a wait_for pattern. Strike the instant a matching line appears — the lookalikes are bait and a false trigger costs. Six catches rotate the predicate; ten opens a second session, and now you are watching two screens.',
-    controls: '↵ / TAP — STRIKE · TWO PANES: ← LEFT · → RIGHT (TAP A SIDE)',
+      'A live terminal scrolls; the brief posts a wait_for pattern. Strike the instant a matching line appears. The lookalikes are bait and a false trigger costs. Six catches rotate the predicate; ten opens a second session, and now you are watching two screens.',
+    controls: '↵ / TAP: STRIKE · TWO PANES: ← LEFT · → RIGHT (TAP A SIDE)',
     roundS: 22,
     bands: [16, 32],
     veteran: 'FAST SCROLL, HEAVY BAIT',
@@ -236,8 +236,8 @@ export const SIM_META: Record<string, SimMeta> = {
   'arm-string-ops': {
     title: 'VECTOR PASS',
     brief:
-      'A sixteen-lane NEON register fills with bytes. One press uppercases every lowercase lane at once — the wider the pass, the bigger the payoff. Malformed UTF-8 poisons a vector pass: give those the scalar fix, then go wide. Overflow stalls the pipeline.',
-    controls: 'SPACE / TAP LOW — NEON PASS · ← → + ↓ / TAP A LANE — SCALAR FIX',
+      'A sixteen-lane NEON register fills with bytes. One press uppercases every lowercase lane at once, and the wider the pass, the bigger the payoff. Malformed UTF-8 poisons a vector pass: give those the scalar fix, then go wide. Overflow stalls the pipeline.',
+    controls: 'SPACE / TAP LOW: NEON PASS · ← → + ↓ / TAP A LANE: SCALAR FIX',
     roundS: 22,
     bands: [70, 130],
     veteran: 'FAST FEED, DIRTY INPUT',
