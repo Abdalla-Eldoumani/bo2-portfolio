@@ -18,7 +18,6 @@ export interface Project {
   // URL-stable id: art filename, deep-link (?op=slug) and field-sim key.
   slug: string;
   description: string;
-  fullDescription?: string;
   // Static import (StaticImageData), never a string path: a missing image file
   // becomes a build error instead of a silent runtime 404.
   // Optional: a mission without captured art renders the designed hatched
