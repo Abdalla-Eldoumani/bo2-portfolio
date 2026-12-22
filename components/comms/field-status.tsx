@@ -34,8 +34,8 @@ export function FieldStatus() {
         </span>
       ),
     },
-    { label: 'STATION', value: 'CALGARY, AB · 51.04°N −114.07°W' },
-    { label: 'LOCAL TIME', value: time ? `${time} MST` : '—:—:— MST' },
+    { label: 'STATION', value: 'CALGARY, AB · 51.04°N 114.07°W' },
+    { label: 'LOCAL TIME', value: time ? `${time} MST` : '--:--:-- MST' },
     {
       label: 'SIGNAL',
       value: (
