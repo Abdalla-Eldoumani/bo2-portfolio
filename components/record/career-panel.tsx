@@ -52,7 +52,7 @@ export function CareerPanel() {
             >
               MISSION SELECT
             </Link>{' '}
-            CARRIES A FIELD SIM — RUN ONE TO START A CAREER.
+            CARRIES A FIELD SIM. RUN ONE TO START A CAREER.
           </p>
         </div>
       </div>
