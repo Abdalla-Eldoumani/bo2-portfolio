@@ -8,7 +8,7 @@ import { siteConfig } from '@/lib/site-config';
 export const metadata: Metadata = {
   title: 'Comms',
   description:
-    'Open a channel — email, GitHub and LinkedIn. Open to Summer 2026 internships.',
+    "Email, GitHub and LinkedIn. I graduate in June 2027 and I'm looking for a new grad software role.",
 };
 
 /*
@@ -42,7 +42,7 @@ export default function CommsPage() {
           </span>
         }
       >
-        <div className="grid gap-6 lg:grid-cols-[minmax(0,700px)_minmax(320px,400px)]">
+        <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,700px)_minmax(320px,400px)]">
           <section aria-label="Secure channels">
             <div className="panel rise" style={{ '--i': 1 } as React.CSSProperties}>
               <div className="panel-header">
