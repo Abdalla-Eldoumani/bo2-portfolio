@@ -7,7 +7,7 @@ import { experiences } from '@/lib/data/experience';
 export const metadata: Metadata = {
   title: 'Combat Record',
   description:
-    'Career rank progression — research, teaching, AI evaluation and mentorship roles, newest first.',
+    'The jobs behind the ranks, newest first: research, teaching, grading AI-written code, and mentoring.',
 };
 
 /*
@@ -33,14 +33,14 @@ const QUALIFIERS: Record<string, string> = {
 };
 
 // Tour progress toward the next promotion (B.Sc. graduate, Jun 2027):
-// Sep 2022 enlistment → Jul 2026 ≈ 46 of 57 months ≈ 80%.
-const TOUR_PROGRESS = 80;
+// Sep 2022 enlistment → Dec 2026 ≈ 51 of 57 months ≈ 90%.
+const TOUR_PROGRESS = 90;
 
 const STATS: { value: string; label: string }[] = [
   { value: '5', label: 'ROLES HELD' },
   { value: '5', label: 'YEARS ACTIVE' },
-  { value: '500+', label: 'AI EVALS SHIPPED' },
-  { value: '30+', label: 'STUDENTS MENTORED' },
+  { value: '~280', label: 'STUDENTS, FALL 2026' },
+  { value: '500+', label: 'ANSWER PAIRS GRADED' },
 ];
 
 export default function RecordPage() {
@@ -52,11 +52,11 @@ export default function RecordPage() {
       headerRight={
         <span className="flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-green">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green" />
-          ACTIVE DUTY — UCALGARY
+          ACTIVE DUTY · UCALGARY
         </span>
       }
     >
-      <div className="grid gap-6 lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_444px]">
+      <div className="grid grid-cols-1 gap-6 lg:grid-cols-[1fr_400px] xl:grid-cols-[1fr_444px]">
         {/* Ladder */}
         <div className="rise relative" style={{ '--i': 1 } as React.CSSProperties}>
           {/* Spine: gold above the active node, steel below. */}
