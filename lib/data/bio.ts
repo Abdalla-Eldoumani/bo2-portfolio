@@ -2,7 +2,7 @@ import type { Bio } from '@/lib/types/bio';
 
 /**
  * Single source for the service-record dossier's framing fields and bio prose.
- * Facts are verbatim; only the classified-file framing labels are theme copy.
+ * Only the classified-file framing labels are theme copy.
  *
  * This module owns ONLY what has no home elsewhere: station, origin, status,
  * a decorative file reference, the clearance tag, and the two prose paragraphs.
@@ -24,23 +24,21 @@ export const bio = {
       { text: "I'm " },
       { em: 'Abdalla Eldoumani' },
       {
-        text:
-          ', a Computer Science student at the University of Calgary with a minor in Philosophy. I moved from Saudi Arabia to Calgary to understand how computers work — from transistors to distributed systems.',
+        text: ". I grew up in Riyadh and moved to Calgary to study computer science, and I'm in the last year of an honours degree at the University of Calgary now.",
       },
     ],
     [
-      { text: 'My work spans the full stack: high-performance servers in ' },
-      { em: 'Rust' },
-      { text: ', matrix math in ' },
-      { em: 'C++' },
-      { text: ', and modern web apps in ' },
-      { em: 'TypeScript' },
-      { text: ' and ' },
-      { em: 'React' },
       {
-        text:
-          '. As a TA for CPSC 355, I teach assembly and computer architecture — explaining how the abstractions we rely on actually work.',
+        text: "In April 2026, when I should've been studying for finals, I started writing an ARM emulator. By the fall, CPSC 355, our assembly course, was using it, and I was the Head TA. Most of what I build is in ",
       },
+      { em: 'Rust' },
+      { text: ', C, ' },
+      { em: 'C++' },
+      { text: ' and ' },
+      { em: 'TypeScript' },
+      { text: ', with ' },
+      { em: 'React' },
+      { text: ' when it needs a front end.' },
     ],
   ],
 } satisfies Bio;

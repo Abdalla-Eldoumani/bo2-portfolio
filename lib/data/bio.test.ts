@@ -15,13 +15,13 @@ describe('dossier bio', () => {
     }
   });
 
-  it('keeps paragraph one verbatim (origin, institution, minor)', () => {
+  it('says where he is from and what he studies', () => {
     const text = paragraphText(bio.prose[0]);
     expect(text).toContain('University of Calgary');
-    expect(text).toContain('Philosophy');
+    expect(text).toContain('Riyadh');
   });
 
-  it('keeps paragraph two verbatim (stack, teaching)', () => {
+  it('names the stack and the course', () => {
     const text = paragraphText(bio.prose[1]);
     expect(text).toContain('Rust');
     expect(text).toContain('C++');
