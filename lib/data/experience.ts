@@ -16,8 +16,8 @@ export const experiences = [
       'Two PURE Award projects over the summer, and now an honours thesis on how well language models write ARM assembly.',
     achievements: [
       'Led the AArch64 Playground, the ARM emulator our assembly course uses, with Prof. Joyeeta Barai and two collaborators.',
+      'Now testing how well language models write ARM assembly for my honours thesis, by running what they write.',
       'With Prof. Sara Elsayed, compared two ways of handing out copies of a task to devices that might drop it. The proposed one dropped 35% fewer tasks than the published one.',
-      'For the thesis, I test how well language models write ARM assembly by running what they write.',
     ],
     skills: ['Rust', 'WebAssembly', 'Next.js', 'Python', 'Gurobi'],
     insigniaId: 'rank-researcher',
