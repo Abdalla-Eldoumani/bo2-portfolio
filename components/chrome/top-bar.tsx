@@ -112,7 +112,8 @@ export function TopBar() {
         />
         <span className="truncate">
           <span className="sr-only">Current screen: </span>
-          {`${status} // ONLINE`}
+          {status}
+          <span className="hidden sm:inline">{' // ONLINE'}</span>
         </span>
         {time && <span className="hidden text-ink-3 sm:inline">{time} MST</span>}
         <span aria-hidden="true" className="hidden text-ink-3/60 sm:inline">|</span>
@@ -120,7 +121,7 @@ export function TopBar() {
       </div>
 
       {/* Career badge + playercard chip */}
-      <span className="pointer-events-auto flex items-center gap-2">
+      <span className="pointer-events-auto flex shrink-0 items-center gap-2">
         <CareerBadge />
         <Link
           href="/"
