@@ -8,14 +8,8 @@ import { loadout } from '@/lib/data/skills';
 import { getProjectByName } from '@/lib/data/projects';
 
 /*
-  /resume — the field dossier. On screen: a paper sheet floating over the
-  dimmed scene + an EXPORT rail (print / download). In print: the sheet IS
-  the page — the globals.css print block strips scene, chrome and glows;
-  Letter, 0.6in margins, ATS-readable order, entries never split.
-
-  The paper register is the sanctioned light-surface exception: raw hex is
-  deliberate here (paper #f5f4f0, ink #1c2126) because the dark theme tokens
-  must not leak onto the sheet.
+  A sheet of paper on screen, and the same sheet in print. It has its own
+  colours because the site's are for a dark background.
 */
 
 const description = `${siteConfig.name}'s resume. Read it here, print it, or download the PDF.`;
@@ -36,7 +30,7 @@ export const metadata: Metadata = {
 const PAPER = '#f5f4f0';
 const P_INK = '#1c2126';
 const P_INK2 = '#454f57';
-const P_HEAD = '#b4640a'; // print-safe warm head color
+const P_HEAD = '#a05806';
 const P_RULE = '#d8d5cd';
 
 const RESUME_PROJECTS = ['AArch64 Playground', 'Peregrine', 'AEOS', 'Qala']
@@ -120,6 +114,9 @@ export default function ResumePage() {
             </div>
             <p className="mt-1 text-[13px]" style={{ color: P_INK2 }}>
               GPA {education.gpa} · {education.honors}
+            </p>
+            <p className="mt-1 text-[13px]" style={{ color: P_INK2 }}>
+              {education.description}
             </p>
           </section>
 
