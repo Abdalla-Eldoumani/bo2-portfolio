@@ -236,7 +236,7 @@ export function pruningPass(fx: Fx, veteran = false): Game {
       ctx.fillText(sp.io, W / 2 - iw / 2, 58);
       mono(ctx, 9);
       ctx.fillStyle = INK3;
-      ctx.fillText('SPEC — CANDIDATES MUST MATCH BOTH EXAMPLES', W / 2 - 132, 72);
+      ctx.fillText('SPEC: CANDIDATES MUST MATCH BOTH EXAMPLES', W / 2 - 132, 72);
 
       // kept tray (right rail)
       mono(ctx, 9);
@@ -287,13 +287,13 @@ export function pruningPass(fx: Fx, veteran = false): Game {
       ctx.setLineDash([]);
       mono(ctx, 9);
       ctx.fillStyle = INK3;
-      ctx.fillText('KEEP LINE — UNKILLED CANDIDATES JOIN THE SET', 60, 96);
+      ctx.fillText('KEEP LINE: UNKILLED CANDIDATES JOIN THE SET', 60, 96);
 
       display(ctx, 18);
       ctx.fillStyle = OC;
-      ctx.fillText('↵ / TAP — KILL', 60, H - 40);
+      ctx.fillText('↵ / TAP: KILL', 60, H - 40);
       ctx.fillStyle = GREEN;
-      ctx.fillText('LET IT RISE — KEEP', W - 260, H - 40);
+      ctx.fillText('LET IT RISE: KEEP', W - 260, H - 40);
     },
 
     score: () => s.pts,
