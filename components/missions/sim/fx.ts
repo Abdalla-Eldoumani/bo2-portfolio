@@ -16,14 +16,14 @@ export const H = 380;
 // reserved for prestige accents.
 export const INK = '#eef3f5';
 export const INK2 = '#9db0ba';
-export const INK3 = '#5f7280';
+export const INK3 = '#7c909e';
 export const INK_MENU = '#cfd9de';
 export const OC = '#ff9c1e'; // orange-core
 export const OH = '#ffb340'; // orange-hot
 export const OF = '#ff9600'; // orange-fill
 export const FR = '#e07f19'; // orange-frame
 export const GREEN = '#7bc24f';
-export const RED = '#b03a30';
+export const RED = '#d4574b';
 export const TEAL = '#59a8c2';
 export const GOLD = '#d9a441';
 export const BASE = '#16212a';
