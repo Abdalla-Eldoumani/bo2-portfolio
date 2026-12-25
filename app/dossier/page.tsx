@@ -11,13 +11,6 @@ export const metadata: Metadata = {
     'Who Abdalla Eldoumani is, where he is from, and what he studied.',
 };
 
-/*
-  Service Record — the operator dossier. Three panels: ID FILE (portrait slot
-  + identity rows), OPERATOR BRIEF (bio prose verbatim with {em} lifts +
-  honest timeline strip), TRAINING RECORD (degree, GPA, Dean's List gold,
-  qualifications). Server component; all content from lib/data.
-*/
-
 const ID_ROWS: { label: string; value: string }[] = [
   { label: 'NAME', value: siteConfig.name },
   { label: 'CALLSIGN', value: siteConfig.callsign },
@@ -31,14 +24,9 @@ export default function DossierPage() {
     <ScreenShell
       title="Service Record"
       headerRight={
-        <div className="flex flex-wrap items-center gap-3">
-          <span className="font-mono text-[10.5px] tracking-[0.1em] text-ink-3">
-            {bio.fileRef}
-          </span>
-          <span className="border border-orange-frame px-2.5 py-0.5 font-mono text-[10px] tracking-[0.1em] text-orange-core">
-            {bio.clearanceTag}
-          </span>
-        </div>
+        <span className="font-mono text-[10.5px] tracking-[0.1em] text-ink-3">
+          {bio.fileRef}
+        </span>
       }
     >
       <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-[380px_1fr_412px]">
@@ -54,10 +42,6 @@ export default function DossierPage() {
               alt="Operator portrait of Abdalla Eldoumani, duotone service-record style"
               className="w-full border border-white/10"
             />
-            <div className="flex items-center justify-between border-x border-b border-white/10 px-2.5 py-1.5 font-mono text-[9.5px] tracking-[0.1em]">
-              <span className="text-ink-3">CAPTURED 2026</span>
-              <span className="text-green">VERIFIED</span>
-            </div>
             <dl className="mt-3.5">
               {ID_ROWS.map((row) => (
                 <div
@@ -102,9 +86,9 @@ export default function DossierPage() {
 
             <div className="mt-5 flex border-t border-white/[0.08] pt-3">
               {[
-                { value: '2022', label: 'ENLISTED (UCALGARY)' },
-                { value: '2027', label: 'TOUR ENDS (B.SC.)' },
-                { value: String(projects.length), label: 'OPS DEPLOYED' },
+                { value: '2022', label: 'STARTED AT UCALGARY' },
+                { value: '2027', label: 'GRADUATES (B.SC.)' },
+                { value: String(projects.length), label: 'PROJECTS ON HERE' },
               ].map((s, i, arr) => (
                 <div
                   key={s.label}
@@ -137,6 +121,9 @@ export default function DossierPage() {
             <div className="mt-1 font-label text-[12px] font-semibold tracking-[0.06em] text-ink-2">
               {education.institution.toUpperCase()}
             </div>
+            <p className="mt-2 text-[13px] leading-relaxed text-ink-2">
+              {education.description}
+            </p>
 
             <div className="mt-4 flex items-baseline gap-2">
               <span className="font-display text-[40px] font-bold leading-none text-orange-core">
