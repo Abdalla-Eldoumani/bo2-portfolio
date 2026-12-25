@@ -526,7 +526,7 @@ export function FieldSim({
       if (phaseRef.current === 'running' && gameRef.current) {
         const remain = Math.max(0, (SIM_META[slug]?.roundS ?? 20) - timeRef.current);
         ctx.font = 'bold 22px Agdasima, sans-serif';
-        ctx.fillStyle = remain < 5 ? '#b03a30' : '#eef3f5';
+        ctx.fillStyle = remain < 5 ? '#d4574b' : '#eef3f5';
         ctx.fillText(`0:${String(Math.ceil(remain)).padStart(2, '0')}`, SIM_W - 64, 30);
         ctx.font = '11px "JetBrains Mono", monospace';
         ctx.fillStyle = '#9db0ba';
@@ -589,7 +589,7 @@ export function FieldSim({
       className="panel panel-floating m-auto w-[min(94vw,780px)] bg-transparent p-0 backdrop:bg-scene-shadow/85"
     >
       <div className="panel-header">
-        <span>FIELD SIM — {meta.title}</span>
+        <span>FIELD SIM: {meta.title}</span>
         <span>{name.toUpperCase()}</span>
       </div>
 
@@ -646,8 +646,8 @@ export function FieldSim({
                       }`}
                     >
                       {vetOn
-                        ? `VETERAN OP — ${meta.veteran} · XP ×1.5`
-                        : `V — VETERAN MODE: ${meta.veteran}`}
+                        ? `VETERAN OP: ${meta.veteran} · XP ×1.5`
+                        : `V, VETERAN MODE: ${meta.veteran}`}
                     </button>
                   )}
                   {stake > 0 && (
@@ -665,8 +665,8 @@ export function FieldSim({
                       }`}
                     >
                       {wagerOn
-                        ? `WAGER STAKED — ${stake} XP RIDES ON VETERAN`
-                        : `W — WAGER: DOUBLE OR NOTHING (${stake} XP)`}
+                        ? `WAGER STAKED: ${stake} XP RIDES ON VETERAN`
+                        : `W, WAGER: DOUBLE OR NOTHING (${stake} XP)`}
                     </button>
                   )}
                 </span>
@@ -751,12 +751,12 @@ export function FieldSim({
 
                 {report?.rankedUp && (
                   <p className="font-display text-[19px] font-bold uppercase leading-none text-orange-hot">
-                    Promoted — {report.rankAfter.name}
+                    Promoted to {report.rankAfter.name}
                   </p>
                 )}
                 {report && report.rankAfter.level < report.rankBefore.level && (
                   <p className="font-display text-[17px] font-bold uppercase leading-none text-red">
-                    Busted down — {report.rankAfter.name}
+                    Busted down to {report.rankAfter.name}
                   </p>
                 )}
 
@@ -767,13 +767,13 @@ export function FieldSim({
                     }`}
                   >
                     {report.wager.won
-                      ? `WAGER PAID — +${report.wager.staked} XP`
-                      : `HOUSE TAKES IT — −${report.wager.staked} XP`}
+                      ? `WAGER PAID: +${report.wager.staked} XP`
+                      : `HOUSE TAKES IT: −${report.wager.staked} XP`}
                   </p>
                 )}
                 {report?.contract && (
                   <p className="font-mono text-[10px] tracking-[0.08em] text-gold">
-                    DAILY CONTRACT COMPLETE — +{report.contract.bounty} XP
+                    DAILY CONTRACT COMPLETE: +{report.contract.bounty} XP
                   </p>
                 )}
                 {report && report.newChallenges.length > 0 && (
@@ -786,7 +786,7 @@ export function FieldSim({
                 {report?.nextChallenge && (
                   <p className="max-w-[54ch] font-mono text-[9px] tracking-[0.04em] text-ink-3">
                     NEXT: {report.nextChallenge.def.name}{' '}
-                    {report.nextChallenge.def.tier.toUpperCase()} —{' '}
+                    {report.nextChallenge.def.tier.toUpperCase()}:{' '}
                     {report.nextChallenge.def.detail} (
                     {report.nextChallenge.progress}/
                     {report.nextChallenge.def.target})
