@@ -2,10 +2,7 @@
 
 import { useEffect, useState } from 'react';
 
-/*
-  FIELD STATUS rail: status, station coordinates, live local clock, signal
-  bars. The clock mounts empty and ticks after hydration (no mismatch).
-*/
+/* The clock starts empty, so the server's HTML and the browser's agree. */
 
 export function FieldStatus() {
   const [time, setTime] = useState<string | null>(null);
@@ -34,12 +31,12 @@ export function FieldStatus() {
         </span>
       ),
     },
-    { label: 'STATION', value: 'CALGARY, AB · 51.04°N 114.07°W' },
-    { label: 'LOCAL TIME', value: time ? `${time} MST` : '--:--:-- MST' },
+    { label: 'STATION', value: 'CALGARY, ALBERTA' },
+    { label: 'TIME IN CALGARY', value: time ?? '--:--:--' },
     {
       label: 'SIGNAL',
       value: (
-        <span aria-label="Signal strength: full" className="flex items-end gap-[3px]">
+        <span role="img" aria-label="Signal strength: full" className="flex items-end gap-[3px]">
           {[4, 7, 10, 13].map((h) => (
             <span
               key={h}
