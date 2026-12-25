@@ -153,7 +153,7 @@ export function loadBalancer(fx: Fx, veteran = false): Game {
           s.burstNext = 4.5 + Math.random() * 2.5;
           const lane = Math.floor(Math.random() * s.n);
           s.burst = { lane, tele: 1.1, left: 10 + Math.floor(Math.random() * 4), drip: 0 };
-          fx.announce('BURST INBOUND', `NODE ${lane + 1} — BRACE`);
+          fx.announce('BURST INBOUND', `NODE ${lane + 1}, BRACE`);
           evs.push({ kind: 'milestone', label: 'BURST' });
         }
       }
@@ -189,7 +189,7 @@ export function loadBalancer(fx: Fx, veteran = false): Game {
 
       if (s.n === 3 && s.served >= 40) {
         s.n = 4;
-        fx.announce('SCALE OUT', 'NODE 4 ONLINE — ↑ SERVES IT');
+        fx.announce('SCALE OUT', 'NODE 4 ONLINE, ↑ SERVES IT');
         evs.push({ kind: 'milestone', label: 'SCALE OUT' });
       }
     },
