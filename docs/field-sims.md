@@ -1,10 +1,9 @@
 # Field sims (the mini-games)
 
-Every project on Mission Select carries a FIELD SIM: a short score-attack
-mini-game (20-25 seconds, set per sim) that symbolizes what the project
-actually does. Peregrine (a SIMD math engine) is a falcon flying very fast;
-the educational OS boots a kernel; the constraint solver collapses domains
-to fixpoint. The games are the portfolio's argument made playable.
+Every project on Mission Select has a field sim, a game that takes 20 to 25
+seconds and has something to do with what the project does. For Peregrine, a
+fast linear algebra library, you fly a falcon. For AEOS you boot a kernel. For
+Lattice you rule values out until one is left.
 
 ## The harness (`components/missions/sim/field-sim.tsx`)
 
