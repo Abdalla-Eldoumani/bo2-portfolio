@@ -29,7 +29,7 @@ import type {
 */
 
 const BOOT_STAGES = [
-  'EL2 → EL1, stack + BSS by hand',
+  'EL1, stack + BSS by hand',
   'MMU on: identity map',
   'buddy allocator + heap',
   'GICv2 + generic timer',
@@ -187,7 +187,7 @@ export function kernelBoot(fx: Fx, veteran = false): Game {
       mono(ctx, 10);
       ctx.fillStyle = s.userspace ? OH : INK3;
       ctx.fillText(
-        s.userspace ? 'PID 1 — SCHEDULING USERSPACE' : 'EL2 → DESKTOP, NO PANICS',
+        s.userspace ? 'PID 1, SCHEDULING USERSPACE' : 'EL1 → DESKTOP, NO PANICS',
         40,
         H - 106,
       );
