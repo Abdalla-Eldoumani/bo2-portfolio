@@ -5,8 +5,7 @@ import { FeaturedCarousel } from '@/components/lobby/featured-carousel';
 
 /*
   FEATURED OP rail (lobby, right column). The carousel client leaf rotates
-  through every op; this server wrapper resolves the honest stats strip
-  (deployed op count, stars with committed fallback, GPA) at render.
+  through every op; this server wrapper adds the strip of numbers under it.
 */
 
 export async function FeaturedOp() {
@@ -18,7 +17,7 @@ export async function FeaturedOp() {
       <FeaturedCarousel items={[...projects]}>
         <div className="flex border-t border-white/10 font-mono text-[10.5px] text-ink-2">
           <div className="flex-1 border-r border-white/[0.08] px-3.5 py-2">
-            DEPLOYED{' '}
+            PROJECTS{' '}
             <span className="text-[13px] text-orange-core">
               {projects.length}
             </span>
