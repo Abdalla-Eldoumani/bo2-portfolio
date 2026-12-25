@@ -111,7 +111,7 @@ export function cloudTriage(fx: Fx, veteran = false): Game {
             s.exam = true;
             s.ready = 1;
             s.pts += 5;
-            fx.announce('READY SIGNAL', 'EXAM MODE — POINTS ×2');
+            fx.announce('READY SIGNAL', 'EXAM MODE, POINTS ×2');
             evs.push({ kind: 'streak', label: 'READY SIGNAL', value: s.correct });
           }
         }
