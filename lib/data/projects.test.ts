@@ -40,7 +40,7 @@ describe('projects data', () => {
     expect(getProjectByName('Whittle')?.category).toBe('ai');
     expect(getProjectByName('Regex FSM')?.live).toBe('https://regex-fsm.vercel.app');
     expect(getProjectByName('Qalam')?.tech).toContain('AArch64 Assembly');
-    expect(getProjectByName('Cloud Practitioner Prep')?.metrics).toContain('961 original questions');
+    expect(getProjectByName('Cloud Practitioner Prep')?.metrics).toContain('900+ original questions');
     // Public repos link their source, private ones never do.
     expect(getProjectByName('Lattice')?.github).toContain('github.com/Abdalla-Eldoumani/lattice');
     expect(getProjectByName('Qalam')?.github).toContain('github.com/Abdalla-Eldoumani/qalam');
