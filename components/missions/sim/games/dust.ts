@@ -154,7 +154,7 @@ export function digSite(fx: Fx, veteran = false): Game {
           s.jamNext = 7 + Math.random() * 3;
           s.jam = veteran ? 4.5 : 3;
           s.jams += 1;
-          fx.announce('SIGNAL JAM', 'HEAT MASKED — DIG FROM MEMORY');
+          fx.announce('SIGNAL JAM', 'HEAT MASKED, DIG FROM MEMORY');
           evs.push({ kind: 'milestone', label: 'JAM' });
         }
       }
