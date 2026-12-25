@@ -265,7 +265,7 @@ export function sortSprint(fx: Fx, veteran = false): Game {
       } else {
         mono(ctx, 10);
         ctx.fillStyle = INK2;
-        ctx.fillText('MERGE WAVE — TAKE THE SMALLER HEAD', W / 2 - 118, 66);
+        ctx.fillText('MERGE WAVE, TAKE THE SMALLER HEAD', W / 2 - 118, 66);
         const drawRow = (vals: number[], y: number, headLit: boolean, label: string) => {
           mono(ctx, 9);
           ctx.fillStyle = INK3;
