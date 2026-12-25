@@ -5,15 +5,9 @@ import { whyIntel, operatorBio, qualifications, siteSpec } from '@/lib/data/abou
 export const metadata: Metadata = {
   title: 'About',
   description:
-    'Why this portfolio looks like the Black Ops 2 menus, and what it is built from.',
+    'Why this site looks like the Black Ops 2 menus, and what it is built from.',
   alternates: { canonical: '/about' },
 };
-
-/*
-  About — screen 07. THE WHY (the nostalgia mission brief), OPERATOR BIO,
-  FIELD QUALIFICATIONS (capability → proof) and THIS MACHINE (the site's own
-  spec sheet). Server component; all copy from lib/data/about.
-*/
 
 function Prose({
   runs,
@@ -51,7 +45,7 @@ export default function AboutPage() {
     >
       <div className="grid grid-cols-1 gap-6 lg:grid-cols-[minmax(0,640px)_1fr]">
         <div className="flex flex-col gap-6">
-          <section aria-label="Why this portfolio exists" className="panel rise" style={{ '--i': 1 } as React.CSSProperties}>
+          <section aria-label="Why this site exists" className="panel rise" style={{ '--i': 1 } as React.CSSProperties}>
             <div className="panel-header">
               <span>THE WHY</span>
               <span>NOSTALGIA // AUTHORIZED</span>
