@@ -1,24 +1,11 @@
 import type { Bio } from '@/lib/types/bio';
 
-/**
- * Single source for the service-record dossier's framing fields and bio prose.
- * Only the classified-file framing labels are theme copy.
- *
- * This module owns ONLY what has no home elsewhere: station, origin, status,
- * a decorative file reference, the clearance tag, and the two prose paragraphs.
- * Identity (name, role, callsign handle) stays in lib/site-config.ts and
- * education/honors stay in lib/data/experience.ts `education` — the wave-2
- * dossier reads those from their existing modules; never re-hardcode them here.
- *
- * Prose is split into emphasis runs: an `{ em }` run lifts to --color-ink at
- * render, a `{ text }` run stays --color-ink-secondary. Splitting adds no facts.
- */
+/** The Service Record. Degree and honours are in experience.ts. */
 export const bio = {
   station: 'Calgary, Alberta',
   origin: 'Riyadh, Saudi Arabia',
-  status: 'Active Duty',
-  fileRef: 'FILE No. SR-0427 // REC 2022–2027',
-  clearanceTag: 'CLEARANCE: GRANTED',
+  status: 'Final year',
+  fileRef: 'FILE No. SR-0427',
   prose: [
     [
       { text: "I'm " },
