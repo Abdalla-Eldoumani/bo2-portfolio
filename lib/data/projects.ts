@@ -86,7 +86,7 @@ export const projects = [
     featured: true,
     insigniaId: 'scope',
     category: 'education',
-    metrics: '1,700 visitors a month · 616 of 621 programs match the course server',
+    metrics: "1,700 visitors a month · 616 of the site's 621 programs match the course server",
   },
   {
     name: 'DSAV',
