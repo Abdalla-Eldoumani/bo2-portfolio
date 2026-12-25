@@ -313,7 +313,7 @@ export const projects = [
     featured: false,
     insigniaId: 'cloud',
     category: 'education',
-    metrics: '961 original questions · 24 lessons · CLF-C02 exam',
+    metrics: '900+ original questions · 24 lessons · CLF-C02 exam',
   },
 ] satisfies readonly Project[];
 
