@@ -10,12 +10,6 @@ export const metadata: Metadata = {
     'The jobs behind the ranks, newest first: research, teaching, grading AI-written code, and mentoring.',
 };
 
-/*
-  Combat Record — the rank ladder. Five roles as ranks V…I (newest on top)
-  on a spine with enamel rank emblems; the PROGRESSION rail summarizes the
-  current rank, the road to the next promotion, and honest career stats.
-*/
-
 const NUMERALS = ['V', 'IV', 'III', 'II', 'I'];
 
 const EMBLEMS: Record<string, string> = {
@@ -32,13 +26,12 @@ const QUALIFIERS: Record<string, string> = {
   'Teaching Assistant': 'HEAD TA, CPSC 355',
 };
 
-// Tour progress toward the next promotion (B.Sc. graduate, Jun 2027):
-// Sep 2022 enlistment → Dec 2026 ≈ 51 of 57 months ≈ 90%.
-const TOUR_PROGRESS = 90;
+// September 2022 to June 2027 is 57 months, and 51 of them are done.
+const DEGREE_PROGRESS = 90;
 
 const STATS: { value: string; label: string }[] = [
   { value: '5', label: 'ROLES HELD' },
-  { value: '5', label: 'YEARS ACTIVE' },
+  { value: '100+', label: 'PRACTICE PROBLEMS WRITTEN' },
   { value: '~280', label: 'STUDENTS, FALL 2026' },
   { value: '500+', label: 'ANSWER PAIRS GRADED' },
 ];
@@ -52,7 +45,7 @@ export default function RecordPage() {
       headerRight={
         <span className="flex items-center gap-2 font-mono text-[11px] tracking-[0.12em] text-green">
           <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green" />
-          ACTIVE DUTY · UCALGARY
+          FINAL YEAR AT UCALGARY
         </span>
       }
     >
@@ -73,10 +66,10 @@ export default function RecordPage() {
               <RankEntry
                 key={exp.role + exp.company}
                 exp={exp}
-                numeral={NUMERALS[i] ?? '—'}
+                numeral={NUMERALS[i]}
                 qualifier={QUALIFIERS[exp.role]}
                 emblem={EMBLEMS[exp.insigniaId ?? ''] ?? EMBLEMS['rank-mentor']}
-                active={i === 0}
+                top={i === 0}
               />
             ))}
           </ol>
@@ -101,7 +94,7 @@ export default function RecordPage() {
                     {current.role.toUpperCase()}
                   </div>
                   <div className="mt-1 font-mono text-[10.5px] tracking-[0.1em] text-ink-2">
-                    5 RANKS EARNED · 2021 → PRESENT
+                    5 RANKS SINCE 2021
                   </div>
                 </div>
               </div>
@@ -118,11 +111,11 @@ export default function RecordPage() {
                 <div
                   className="meter-track h-2 w-full"
                   role="img"
-                  aria-label={`Tour progress: about ${TOUR_PROGRESS} percent toward graduation in June 2027`}
+                  aria-label={`About ${DEGREE_PROGRESS} percent of the way to graduating in June 2027`}
                 >
                   <div
                     className="h-full bg-orange-fill"
-                    style={{ width: `${TOUR_PROGRESS}%` }}
+                    style={{ width: `${DEGREE_PROGRESS}%` }}
                   />
                 </div>
               </div>
