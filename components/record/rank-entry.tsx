@@ -3,25 +3,20 @@
 import { useState } from 'react';
 import type { Experience } from '@/lib/types/experience';
 
-/*
-  One rank-ladder entry. Shows two achievement bullets and the first four
-  skill chips at rest; "+n MORE" expands the full record in place (↵ EXPAND
-  hint). The active-duty entry carries the hover-strip background, 4px orange
-  bar and the green ACTIVE DUTY chip.
-*/
+/* One role on the ladder. The rest of it opens in place. */
 
 export function RankEntry({
   exp,
   numeral,
   qualifier,
   emblem,
-  active,
+  top,
 }: {
   exp: Experience;
   numeral: string;
   qualifier?: string;
   emblem: string;
-  active: boolean;
+  top: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const bullets = open ? exp.achievements : exp.achievements.slice(0, 2);
@@ -41,12 +36,10 @@ export function RankEntry({
 
       <article
         className={`mb-3 border border-transparent px-4 py-3.5 transition-colors ${
-          active
-            ? 'border-l-4 border-l-orange-fill'
-            : 'hover:border-[rgba(255,156,30,0.5)]'
+          top ? '' : 'hover:border-[rgba(255,156,30,0.5)]'
         }`}
         style={
-          active
+          top
             ? {
                 background:
                   'linear-gradient(90deg, rgba(255,150,0,0.16), rgba(10,15,19,0.62) 85%)',
@@ -64,12 +57,6 @@ export function RankEntry({
               <span className="text-ink-2"> · {qualifier}</span>
             )}
           </h2>
-          {active && (
-            <span className="flex items-center gap-1.5 border border-green/50 px-2 py-0.5 font-mono text-[9.5px] tracking-[0.1em] text-green">
-              <span aria-hidden="true" className="h-1.5 w-1.5 rounded-full bg-green" />
-              ACTIVE DUTY
-            </span>
-          )}
         </div>
 
         <div className="mt-1 flex flex-wrap gap-x-3 gap-y-0.5 font-mono text-[10.5px] tracking-[0.08em] text-ink-3">
@@ -77,7 +64,7 @@ export function RankEntry({
           <span aria-hidden="true">·</span>
           <span>{exp.location.toUpperCase()}</span>
           <span aria-hidden="true">·</span>
-          <span className={active ? 'text-orange-core' : ''}>
+          <span className={top ? 'text-orange-core' : ''}>
             {exp.duration.toUpperCase()}
           </span>
         </div>
