@@ -227,7 +227,7 @@ export function waitFor(fx: Fx, veteran = false): Game {
         ctx.strokeRect(paneX(p) - 8, 42, paneW() + 16, H - 100);
         mono(ctx, 9);
         ctx.fillStyle = INK3;
-        ctx.fillText(s.panes === 2 ? `session ${p} ${p === 0 ? '(←)' : '(→)'}` : 'session 0 — pty', paneX(p), H - 48);
+        ctx.fillText(s.panes === 2 ? `session ${p} ${p === 0 ? '(←)' : '(→)'}` : 'session 0, pty', paneX(p), H - 48);
       }
 
       // scrolling lines
@@ -250,7 +250,7 @@ export function waitFor(fx: Fx, veteran = false): Game {
       display(ctx, 15);
       ctx.fillStyle = OC;
       ctx.fillText(
-        s.panes === 2 ? '← STRIKE LEFT · STRIKE RIGHT →' : '↵ / TAP — STRIKE ON MATCH',
+        s.panes === 2 ? '← STRIKE LEFT · STRIKE RIGHT →' : '↵ / TAP: STRIKE ON MATCH',
         W / 2 - (s.panes === 2 ? 128 : 104),
         H - 24,
       );
