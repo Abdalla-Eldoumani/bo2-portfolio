@@ -1,22 +1,16 @@
 import type { Experience, Education } from '@/lib/types/experience';
 
-/**
- * Experience roles + education: the rank ladder rendered as rank-up events,
- * newest first. Content matches the December 2026 resume. Each role carries a
- * string `insigniaId` resolved to enamel rank art in the UI.
- */
+/** The roles on the Combat Record and the resume page, newest start first. */
 export const experiences = [
   {
     role: 'Undergraduate Researcher',
     company: 'University of Calgary',
     location: 'Calgary, Alberta',
-    duration: 'May 2026 – Present',
+    duration: 'May 2026 – August 2026',
     type: 'Academic',
-    description:
-      'Two PURE Award projects over the summer, and now an honours thesis on how well language models write ARM assembly.',
+    description: 'Two PURE Award projects over the summer.',
     achievements: [
       'Led the AArch64 Playground, the ARM emulator our assembly course uses, with Prof. Joyeeta Barai and two collaborators.',
-      'Now testing how well language models write ARM assembly for my honours thesis, by running what they write.',
       'With Prof. Sara Elsayed, compared two ways of handing out copies of a task to devices that might drop it. The proposed one dropped 35% fewer tasks than the published one.',
     ],
     skills: ['Rust', 'WebAssembly', 'Next.js', 'Python', 'Gurobi'],
@@ -90,7 +84,7 @@ export const education = {
   gpa: '3.6/4.0',
   honors: "Dean's List (2023-2024, 2024-2025)",
   description:
-    'Honours computer science, with a thesis on how well language models write ARM assembly.',
+    "For my honours thesis I'm testing how well language models write ARM assembly, by running what they write.",
   highlights: [
     'Computing Machinery I & II (C, ARMv8 Assembly, Computer Architecture, Embedded Systems)',
     'Principles of Operating Systems, Design & Analysis of Algorithms, Data Structures & Algorithms',
@@ -98,9 +92,3 @@ export const education = {
     'Computer Security, Network Systems Security, Software Engineering, Reverse Engineering',
   ],
 } satisfies Education;
-
-// Helper functions for filtering and resolving experience entries.
-// The open-ended role: its operation window ends in "Present".
-export const getCurrentExperience = () =>
-  experiences.find((exp) => exp.duration.includes('Present'));
-
