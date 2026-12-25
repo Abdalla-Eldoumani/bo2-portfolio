@@ -52,6 +52,8 @@ const USES = ['ADD X0, X1, #4', 'SUBS X4, X7, #1'];
 
 const SLOT_X = W / 2;
 const TOL = 34;
+// The longest instruction is 143 px wide, so this keeps two of them apart.
+const GAP = 155;
 
 export function singleStep(fx: Fx, veteran = false): Game {
   const evs: SimEvent[] = [];
@@ -77,7 +79,8 @@ export function singleStep(fx: Fx, veteran = false): Game {
 
   const laneY = (lane: 0 | 1) => (s.dual ? (lane === 0 ? H / 2 - 52 : H / 2 + 40) : H / 2);
 
-  const spawn = () => {
+  // Says whether two came in back to back, so the next one waits for both.
+  const spawn = (): boolean => {
     const lane: 0 | 1 = s.dual ? s.dualLane : 0;
     if (s.dual) s.dualLane = s.dualLane === 0 ? 1 : 0;
     const x = s.dir === 1 ? W + 40 : -40;
@@ -88,14 +91,16 @@ export function singleStep(fx: Fx, veteran = false): Game {
       const li = Math.floor(Math.random() * LOADS.length);
       s.items.push({ x, lane, text: LOADS[li], kind: 'load', stall: 0, linked: false });
       s.items.push({
-        x: x + s.dir * 120,
+        x: x + s.dir * GAP,
         lane,
         text: USES[li],
         kind: 'use',
         stall: 0,
         linked: false,
       });
-    } else if (r < 0.36) {
+      return true;
+    }
+    if (r < 0.36) {
       s.items.push({
         x,
         lane,
@@ -114,6 +119,7 @@ export function singleStep(fx: Fx, veteran = false): Game {
         linked: false,
       });
     }
+    return false;
   };
 
   // full flush: the load-use lesson. Wipes the pipeline and drops dual issue.
@@ -170,7 +176,7 @@ export function singleStep(fx: Fx, veteran = false): Game {
     if (it.kind === 'load') {
       // the dependent use begins its one-beat stall
       const use = s.items.find((c) => c.kind === 'use');
-      if (use) { use.linked = true; use.stall = 0.62; }
+      if (use) { use.linked = true; use.stall = 0.8; }
     }
     if (it.kind === 'branch') {
       s.branches += 1;
@@ -178,7 +184,7 @@ export function singleStep(fx: Fx, veteran = false): Game {
       // survivors mirror across the slot: fetch now streams the other way
       for (const c of s.items) c.x = 2 * SLOT_X - c.x;
       evs.push({ kind: 'milestone', label: 'BRANCH' });
-      fx.text(SLOT_X, 64, 'BRANCH TAKEN — FETCH REVERSED', { color: OH });
+      fx.text(SLOT_X, 64, 'BRANCH TAKEN, FETCH REVERSED', { color: OH });
     }
     if (!s.dual && fx.combo.n >= 10) {
       s.dual = true;
@@ -195,9 +201,11 @@ export function singleStep(fx: Fx, veteran = false): Game {
         (120 + Math.min(s.retired * 5, 130)) * (s.dual ? 0.92 : 1) * (veteran ? 1.2 : 1);
       s.next -= dt;
       if (s.next <= 0) {
-        s.next =
+        const beat =
           Math.max(0.62, 1.1 - s.retired * 0.015) * (s.dual ? 0.62 : 1) * (veteran ? 0.85 : 1);
-        spawn();
+        const clear = GAP / speed;
+        // Two lanes take turns, so each one gets every other instruction.
+        s.next = Math.max(beat, s.dual ? clear / 2 : clear) + (spawn() ? clear : 0);
       }
       for (const it of s.items) {
         it.x -= s.dir * speed * dt;
@@ -311,7 +319,7 @@ export function singleStep(fx: Fx, veteran = false): Game {
       ctx.fillText(`PC 0x${s.pc.toString(16)}`, 48, 46);
       if (s.stallFlash > 0) {
         ctx.fillStyle = RED;
-        ctx.fillText('LOAD-USE HAZARD — FLUSH', SLOT_X - 80, 46);
+        ctx.fillText('LOAD-USE HAZARD, FLUSH', SLOT_X - 80, 46);
       }
     },
 
