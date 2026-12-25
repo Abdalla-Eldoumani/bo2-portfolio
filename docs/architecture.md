@@ -7,7 +7,7 @@ The site is a set of full-viewport screens, one route each:
 | Route | Screen |
 | --- | --- |
 | `/` | Lobby - main menu, featured-op carousel, INTEL ticker |
-| `/dossier` | Operator dossier (about the person) |
+| `/dossier` | Service record, about me |
 | `/loadout` | Skills as a create-a-class loadout |
 | `/missions` | Mission select - projects as ops, each with a field sim |
 | `/record` | Combat record - experience and education |
@@ -17,8 +17,8 @@ The site is a set of full-viewport screens, one route each:
 | `/resume` | The field dossier: printable one-page resume |
 | anything else | The 404 - a "signal lost" screen in a sepia register |
 
-Nothing scrolls except inside a screen's own panels. The app router owns
-transitions; each screen mounts with a short `screen-enter` rise.
+A longer screen scrolls under the two bars. Each one comes in with a short
+`screen-enter` slide.
 
 ## The chrome
 
@@ -31,9 +31,8 @@ transitions; each screen mounts with a short `screen-enter` rise.
   feel like one place instead of ten pages.
 - `top-bar.tsx` - status cluster (screen name, clock, SFX switch) and the
   playercard chip that links home.
-- `hint-bar.tsx` - the BO2 button-prompt strip. Every chip is honest: the
-  advertised key has a real handler, and every chip with an action is also
-  a clickable button, so mouse-first visitors never need the keyboard.
+- `hint-bar.tsx` - the strip along the bottom, with the keys that work on
+  this screen and who made the site. Every key with an action is also a button.
 - `chrome.tsx` - global keys: ESC backs out to the lobby, ← / → cycle the
   interior screens, CTRL+P routes to the resume.
 - `nav-overlay.tsx` - the mobile ☰ full-screen menu (a native `<dialog>`).
@@ -70,7 +69,7 @@ components/
   <screen>/         one folder per screen
   ui/               shared atoms (event glyphs)
 lib/
-  data/             ALL site content (single source of truth, tested)
+  data/             the words and numbers on every screen, with tests
   api/              GitHub fetch with committed fallback
   types/            content types
   utils/            small tested helpers (relative time, sync stamps)
@@ -78,5 +77,4 @@ lib/
   sfx.ts            the WebAudio cue synth
   site-config.ts    identity + canonical URL resolution
 public/art/         original SVG production art
-docs/               you are here
 ```
