@@ -14,13 +14,6 @@ export const metadata: Metadata = {
     'My GitHub numbers and the latest public activity, live.',
 };
 
-/*
-  Scoreboard — MATCH RESULTS (career totals with the highlighted self-row +
-  roll-up counter tiles) and the KILLFEED (recent public events). LIVE vs
-  FALLBACK is a designed state, never a spinner: the fallback flips the
-  uplink chip amber and stamps the snapshot date; layout stays identical.
-*/
-
 const VERBS: Record<string, string> = {
   PushEvent: 'PUSHED',
   WatchEvent: 'STARRED',
@@ -28,7 +21,6 @@ const VERBS: Record<string, string> = {
   ForkEvent: 'FORKED',
   PullRequestEvent: 'PR',
   IssuesEvent: 'ISSUE',
-  DeleteEvent: 'DELETED',
   ReleaseEvent: 'RELEASED',
   PublicEvent: 'OPENED',
 };
@@ -81,7 +73,7 @@ export default async function ScoreboardPage() {
               <span className="text-right">STARS</span>
             </div>
             <div
-              className="grid grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))] sm:grid-cols-[1fr_repeat(4,minmax(52px,72px))] items-center gap-x-2 border-l-4 border-orange-fill px-2 py-2"
+              className="grid grid-cols-[minmax(0,2fr)_repeat(4,minmax(0,1fr))] sm:grid-cols-[1fr_repeat(4,minmax(52px,72px))] items-center gap-x-2 px-2 py-2"
               style={{ background: 'rgba(255,150,0,0.18)' }}
             >
               <span className="truncate font-display text-[17px] font-bold uppercase text-ink">
