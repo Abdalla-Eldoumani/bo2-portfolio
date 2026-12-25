@@ -3,8 +3,8 @@
 /*
   bo2-portfolio design tokens — scene-first revamp.
   Single source of truth for color, motion, and shape. Components consume
-  var(--color-*) / utilities; never hardcode a hex outside the sanctioned
-  print and 404-sepia blocks at the bottom.
+  var(--color-*) / utilities. Only the print and 404 blocks at the bottom use
+  their own hex values.
 
   The system: every screen sits over a lit scene (cool blue-grey ambience,
   one warm key light). Panels are translucent windows onto it. Orange is a
@@ -32,15 +32,15 @@
   /* Ink */
   --color-ink: #eef3f5;
   --color-ink-2: #9db0ba;
-  --color-ink-3: #5f7280;
+  --color-ink-3: #7c909e;
   --color-ink-menu: #cfd9de;
 
   /* Status + accents */
   --color-green: #7bc24f;
-  --color-red: #b03a30;
+  --color-red: #d4574b;
   --color-teal: #59a8c2; /* Mission Select surfaces ONLY */
   --color-gold: #d9a441;
-  --color-olive: #7a7f56;
+  --color-olive: #6a6f48;
 
   /* Motion */
   --ease-tac: cubic-bezier(0.3, 0, 0, 1);
@@ -98,7 +98,7 @@ body {
   background: linear-gradient(180deg, #1c2830 0%, #131c23 45%, #070b0e 100%);
 }
 
-/* 404 only: the sepia Zombies ground (sanctioned raw-hex register). */
+/* 404 only: the sepia ground. */
 .scene-lost {
   background: linear-gradient(180deg, #2a231a 0%, #1a1510 45%, #0d0b08 100%);
 }
@@ -345,6 +345,10 @@ body {
     min-height: 44px;
     min-width: 44px;
   }
+  /* The bar under it is taller here. */
+  .ticker-viewport {
+    bottom: 57px;
+  }
 }
 
 /* ───────────────────────────────────────────────────────────────────────────
@@ -353,7 +357,8 @@ body {
 
 /* Route/screen entry: fade + short horizontal slide (played on template mount). */
 .screen-enter {
-  animation: screen-enter var(--dur-route) var(--ease-tac) both;
+  /* Not `both`: a transform left behind would pin the ticker to the page. */
+  animation: screen-enter var(--dur-route) var(--ease-tac) backwards;
 }
 
 @keyframes screen-enter {
@@ -557,8 +562,7 @@ body {
 
 /* ───────────────────────────────────────────────────────────────────────────
    Print (the /resume dossier). Token flip to paper; scene and chrome are
-   screen devices and never print. Raw print-safe hex is the sanctioned
-   exception, fenced to THIS block.
+   screen devices and never print.
    ─────────────────────────────────────────────────────────────────────────── */
 
 @media print {
@@ -605,8 +609,7 @@ body {
     break-inside: avoid;
   }
 
-  /* One-page contract: the sheet prints at a slight reduction so the full
-     record (5 roles, projects, skills) lands on a single Letter page. */
+  /* A little smaller, so the whole sheet fits on one Letter page. */
   [data-resume-sheet] {
     zoom: 0.86;
   }
