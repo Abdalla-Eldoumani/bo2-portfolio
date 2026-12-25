@@ -1,17 +1,9 @@
 import type { GitHubStats } from '@/lib/types/github';
 
 /**
- * Committed GitHub snapshot the scoreboard serves when the live API is
- * rate-limited, unreachable, or returns a shape the guard rejects. It is what
- * keeps the panel populated instead of a spinner or an empty state,
- * so it has to be static and deterministic: `syncedAt` is a fixed literal rather
- * than a live clock read, so the value does not drift build to build. The numbers were
- * captured manually from the public `/users/{handle}` + `/users/{handle}/repos`
- * endpoints. `recent` is a hand-committed real snapshot of the six newest rows
- * from `/users/{handle}/events/public` (no invented events — project honesty
- * rule); re-seed it with a fresh curl of that same public endpoint.
- * `syncedAt` sits just after the newest event's `created_at` so
- * `timeAgo(createdAt, syncedAt)` reads a realistic frozen "X ago as of last sync".
+ * What the scoreboard shows when GitHub doesn't answer. These are real numbers
+ * and events from the day in `syncedAt`, copied from the same public endpoints
+ * lib/api/github.ts reads.
  */
 export const githubFallback = {
   source: 'fallback',
