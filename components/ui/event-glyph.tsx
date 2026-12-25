@@ -17,7 +17,7 @@ import type { Ref } from "react";
 // dot-square, Create/Public -> plus-in-hex) — the verb, not the glyph, separates
 // them.
 
-// Neutral dash — DeleteEvent and any unknown type. A deliberate mark, never blank.
+// Any type without a drawing of its own.
 const FALLBACK = <path d="M4 8h8" />;
 
 const GLYPHS: Record<string, React.ReactNode> = {
