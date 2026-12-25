@@ -92,7 +92,7 @@ export function domainCollapse(fx: Fx, veteran = false): Game {
     s.clock = s.clockMax;
     s.gridConflict = false;
     if (s.grid > 1) {
-      fx.announce(`GRID ${s.grid}`, nRows === 4 ? 'FOUR VARIABLES — PURE PROPAGATION ROW' : undefined);
+      fx.announce(`GRID ${s.grid}`, nRows === 4 ? 'FOUR VARIABLES, PURE PROPAGATION ROW' : undefined);
     }
   };
   newGrid();
@@ -118,7 +118,7 @@ export function domainCollapse(fx: Fx, veteran = false): Game {
         s.fixpoints += 1;
         if (!s.gridConflict) s.cleanGrids += 1;
         fx.freeze();
-        fx.announce('FIXPOINT', 'GRID SOLVED — NEXT ONE IS TIGHTER');
+        fx.announce('FIXPOINT', 'GRID SOLVED, NEXT ONE IS TIGHTER');
         evs.push({ kind: 'milestone', label: 'FIXPOINT' });
         newGrid();
       }
@@ -141,7 +141,7 @@ export function domainCollapse(fx: Fx, veteran = false): Game {
       fx.shake(3.5);
       fx.freeze();
       fx.burst(chipX(c), y, { color: RED, n: 14, speed: 170 });
-      fx.text(W / 2, y - 14, 'CONFLICT — BACKJUMP', { color: RED });
+      fx.text(W / 2, y - 14, 'CONFLICT, BACKJUMP', { color: RED });
       evs.push({ kind: 'hazard', label: 'CONFLICT' });
       return;
     }
@@ -177,7 +177,7 @@ export function domainCollapse(fx: Fx, veteran = false): Game {
         const broken = fx.combo.break();
         if (broken >= 3) evs.push({ kind: 'combo-break', value: broken });
         fx.shake(2.5);
-        fx.announce('BACKTRACK', 'SEARCH MOVED ON — FRESH GRID');
+        fx.announce('BACKTRACK', 'SEARCH MOVED ON, FRESH GRID');
         evs.push({ kind: 'hazard', label: 'BACKTRACK' });
         newGrid();
         return;
@@ -262,7 +262,7 @@ export function domainCollapse(fx: Fx, veteran = false): Game {
 
       mono(ctx, 10);
       ctx.fillStyle = INK3;
-      ctx.fillText('ELIMINATE WHAT THE CONSTRAINT FORBIDS — SPARE THE SOLUTION', 16, H - 18);
+      ctx.fillText('ELIMINATE WHAT THE CONSTRAINT FORBIDS, SPARE THE SOLUTION', 16, H - 18);
     },
 
     score: () => s.pts,
