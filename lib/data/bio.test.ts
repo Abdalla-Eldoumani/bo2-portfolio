@@ -30,10 +30,8 @@ describe('dossier bio', () => {
     expect(text).toContain('CPSC 355');
   });
 
-  it('carries the contracted framing fields', () => {
-    expect(bio.station).toBe('Calgary, Alberta');
-    expect(bio.origin).toBe('Riyadh, Saudi Arabia');
-    expect(bio.status).toBe('Active Duty');
-    expect(bio.clearanceTag).toBe('CLEARANCE: GRANTED');
+  it('says he is a student in his final year, in plain words', () => {
+    expect(bio.status).toBe('Final year');
+    expect(JSON.stringify(bio)).not.toMatch(/clearance|active duty|enlisted/i);
   });
 });
