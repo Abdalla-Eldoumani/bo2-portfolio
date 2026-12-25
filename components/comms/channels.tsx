@@ -4,23 +4,26 @@ import { useEffect, useRef, useState } from 'react';
 import { siteConfig } from '@/lib/site-config';
 import { sfxMove, sfxSelect, sfxTick } from '@/lib/sfx';
 
-/*
-  SECURE CHANNELS — options-style rows with a LIVE selection: ↑↓ moves the
-  filled bar (the game's options-row select), ↵ activates the selected
-  channel, C copies the address (with the ADDRESS COPIED toast). Mouse and
-  touch keep working: rows are real anchors, hover shows the strip. All
-  hints honest.
-*/
+/* Arrow keys pick a row, Enter opens it, and C copies the email address. */
 
 const CHANNELS = [
   {
     id: 'email',
     glyph: '@',
-    name: 'EMAIL · PRIMARY UPLINK',
+    name: 'EMAIL, PRIMARY UPLINK',
     value: siteConfig.email.toUpperCase(),
     href: `mailto:${siteConfig.email}`,
     action: '↵ TRANSMIT',
     external: false,
+  },
+  {
+    id: 'portfolio',
+    glyph: 'AE',
+    name: 'MY PORTFOLIO',
+    value: 'ABDALLAELDOUMANI.COM',
+    href: siteConfig.portfolio,
+    action: '↵ OPEN',
+    external: true,
   },
   {
     id: 'github',
@@ -178,7 +181,7 @@ export function Channels() {
       {/* ADDRESS COPIED toast */}
       <div role="status" aria-live="polite">
         {copied && (
-          <div className="panel panel-floating fixed left-1/2 top-16 z-50 -translate-x-1/2 border-l-4 border-l-orange-fill px-5 py-2.5">
+          <div className="panel panel-floating fixed left-1/2 top-16 z-50 -translate-x-1/2 px-5 py-2.5">
             <span className="font-display text-[17px] font-bold uppercase text-ink">
               Address copied
             </span>
