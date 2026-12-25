@@ -2,11 +2,11 @@
 
 import { useEffect, useState } from 'react';
 import Link from 'next/link';
-import { usePathname } from 'next/navigation';
 import { siteConfig } from '@/lib/site-config';
 import { navigation } from '@/lib/data/navigation';
 import { SfxToggle } from '@/components/chrome/sfx-toggle';
 import { CAREER_CHANGE_EVENT, loadCareer, rankForXp } from '@/lib/career';
+import { useScreen } from '@/lib/use-screen';
 import type { CareerState } from '@/lib/types/career';
 
 /*
@@ -87,7 +87,7 @@ function CareerBadge() {
 }
 
 export function TopBar() {
-  const pathname = usePathname();
+  const pathname = useScreen();
   const time = useClock();
 
   const screen = navigation.find((n) => n.href === pathname);
@@ -115,7 +115,7 @@ export function TopBar() {
           {status}
           <span className="hidden sm:inline">{' // ONLINE'}</span>
         </span>
-        {time && <span className="hidden text-ink-3 sm:inline">{time} MST</span>}
+        {time && <span className="hidden whitespace-nowrap text-ink-3 lg:inline">CALGARY {time}</span>}
         <span aria-hidden="true" className="hidden text-ink-3/60 sm:inline">|</span>
         <SfxToggle />
       </div>
@@ -125,7 +125,6 @@ export function TopBar() {
         <CareerBadge />
         <Link
           href="/"
-          aria-label="Return to lobby"
           className="panel confirm-punch flex items-center gap-2 px-2.5 py-1.5 sm:gap-3 sm:px-3.5"
         >
           <img
@@ -152,6 +151,7 @@ export function TopBar() {
           <span className="font-display text-[15px] font-bold text-orange-core sm:text-[18px]">
             LVL 22
           </span>
+          <span className="sr-only">Return to lobby</span>
         </Link>
       </span>
     </header>
