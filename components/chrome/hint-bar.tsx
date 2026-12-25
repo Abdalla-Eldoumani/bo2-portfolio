@@ -1,19 +1,15 @@
 'use client';
 
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { navigation } from '@/lib/data/navigation';
-import { projects } from '@/lib/data/projects';
 import { sfxBack, sfxMove, sfxOpen, sfxSelect } from '@/lib/sfx';
+import { siteConfig } from '@/lib/site-config';
+import { useScreen } from '@/lib/use-screen';
 
 /*
-  Bottom hint bar — the BO2 button-prompt strip, and a real control surface:
-  every chip with an action is a working button (click = the same handler
-  the key drives), so mouse-first visitors can navigate without knowing the
-  keyboard map. Honest-hints contract: a chip appears only where its key
-  handler is actually wired.
-
-  Screen-local actions (COPY, RESYNC) are dispatched as `bo2-action` events
-  the owning screens listen for; navigation actions route directly.
+  The strip along the bottom: the keys that work on this screen, each one also
+  a button, and who made the site. COPY, RESYNC and FIELD SIM belong to their
+  own screens, so those go out as `bo2-action` events.
 */
 
 type Hint = {
@@ -63,27 +59,10 @@ const DEFAULT_HINTS: Hint[] = [
   RESUME,
 ];
 
-const LIVE_OPS = projects.filter((p) => p.live && p.live !== '#').length;
-
-/* Per-screen footprint line (right side). */
-const FOOTPRINTS: Record<string, string> = {
-  '/loadout': '37 SKILLS COMMITTED · 2 WILDCARDS ACTIVE',
-  '/missions': `${projects.length} OPS ON ROTATION · ${LIVE_OPS} LIVE DEPLOYMENTS`,
-  '/record': 'RANKS I–V · NEXT PROMOTION JUN 2027',
-  '/scoreboard': 'DATA: LIVE GITHUB API · FALLBACK SNAPSHOT COMMITTED',
-  '/comms': '3 CHANNELS · RESPONSE VIA EMAIL FASTEST',
-  '/dossier': 'FILE SR-0427 · CLEARANCE GRANTED',
-  '/about': 'EVERY PIXEL ORIGINAL · ZERO GAME ASSETS',
-  '/resume': 'PRINT: LETTER · 0.6IN MARGINS · ONE PAGE',
-};
-
-const DEFAULT_FOOTPRINT = 'GITHUB / ABDALLA-ELDOUMANI · CALGARY AB · 51.04°N';
-
 export function HintBar({ onMenu }: { onMenu: () => void }) {
-  const pathname = usePathname();
+  const pathname = useScreen();
   const router = useRouter();
   const hints = HINTS[pathname] ?? DEFAULT_HINTS;
-  const footprint = FOOTPRINTS[pathname] ?? DEFAULT_FOOTPRINT;
 
   // The field dossier runs to the frame bottom like a real document under
   // review — no hint bar (the export rail carries the actions).
@@ -163,9 +142,9 @@ export function HintBar({ onMenu }: { onMenu: () => void }) {
   };
 
   return (
-    <div
+    <footer
       data-print-hide
-      className="chrome-bar fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-4 px-4 py-1.5 sm:px-6 lg:px-9 lg:py-2"
+      className="chrome-bar fixed inset-x-0 bottom-0 z-40 flex items-center justify-between gap-3 px-4 py-1.5 sm:px-6 lg:px-9 lg:py-2"
     >
       {/* Desktop hints */}
       <div className="hidden items-center gap-7 lg:flex">
@@ -173,7 +152,7 @@ export function HintBar({ onMenu }: { onMenu: () => void }) {
       </div>
 
       {/* Mobile hints: BACK (off-lobby) + MENU */}
-      <div className="flex items-center gap-5 lg:hidden">
+      <div className="flex items-center gap-4 lg:hidden">
         {pathname !== '/' && renderChip(BACK, true)}
         <button
           type="button"
@@ -192,9 +171,19 @@ export function HintBar({ onMenu }: { onMenu: () => void }) {
         </button>
       </div>
 
-      <div className="hidden font-mono text-[10.5px] text-ink-3 sm:block">
-        {footprint}
+      <div className="flex items-center gap-3 whitespace-nowrap font-label text-[12px] font-semibold text-ink-2 sm:gap-5 sm:text-[13px] lg:text-[13.5px]">
+        <a href={siteConfig.portfolio} className="tap-target hover:text-orange-core">
+          Made by {siteConfig.name}
+        </a>
+        <a
+          href={siteConfig.source}
+          target="_blank"
+          rel="noreferrer"
+          className="tap-target hover:text-orange-core"
+        >
+          Source
+        </a>
       </div>
-    </div>
+    </footer>
   );
 }
