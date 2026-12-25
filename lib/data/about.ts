@@ -1,6 +1,4 @@
-// The /about screen: why this portfolio exists, who the operator is, and what
-// the site itself is built from. Copy lives here (hard rule), never inline in
-// components.
+// The About screen. Text lives here so the components only lay it out.
 
 type ProseRun = { readonly text: string } | { readonly em: string };
 
@@ -14,7 +12,7 @@ export const whyIntel: readonly (readonly ProseRun[])[] = [
   ],
   [
     {
-      text: "So when it was time to redo my portfolio, I rebuilt those menus instead of making another page you scroll. Nothing in here is taken from the game. ",
+      text: "So I rebuilt those menus in the browser and put my projects in them. Nothing in here is taken from the game. ",
     },
     { em: 'Everything is drawn from scratch' },
     { text: '. If it hits you with nostalgia, it worked.' },
@@ -38,20 +36,18 @@ export const operatorBio: readonly (readonly ProseRun[])[] = [
   ],
 ];
 
-/** Capability → proof, rendered as the FIELD QUALIFICATIONS table. */
 export const qualifications = [
-  { capability: 'ARMv8 assembly', proof: 'AEOS · Qala backend · CPSC 355' },
+  { capability: 'ARMv8 assembly', proof: 'AEOS, Qala, CPSC 355' },
   { capability: 'Compilers', proof: 'Qala, from lexer to VM to ARM64' },
-  { capability: 'Concurrency', proof: 'Rust HTTP Server · AEOS scheduler' },
+  { capability: 'Concurrency', proof: 'Rust HTTP Server, AEOS' },
   { capability: 'SIMD and GPU compute', proof: 'Peregrine' },
-  { capability: 'Web', proof: 'AArch64 Playground · Regex FSM · this site' },
-  { capability: 'Teaching', proof: 'CPSC 355 · AArch64 Playground' },
+  { capability: 'Web', proof: 'AArch64 Playground, Regex FSM, this site' },
+  { capability: 'Teaching', proof: 'CPSC 355, AArch64 Playground' },
 ] as const;
 
-/** How the machine is built: the site's own spec sheet. */
 export const siteSpec = [
-  'Next.js App Router · React · Tailwind CSS, every screen statically rendered',
-  'All art original SVG: scene layers, rank emblems, map previews, the portrait',
-  'Fonts self-hosted (OFL) · no trackers · no analytics',
+  'Next.js, React and Tailwind CSS, with every screen rendered ahead of time',
+  'All the art is original SVG, from the backdrop to the rank emblems',
+  'The fonts are served from here, and there are no trackers or analytics',
   'Every key shown in the bottom bar works',
 ] as const;
