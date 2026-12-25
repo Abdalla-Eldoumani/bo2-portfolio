@@ -212,7 +212,7 @@ export function stateRunner(fx: Fx, veteran = false): Game {
         ctx.fillText(sym, W * 0.32 - swd / 2, 110);
         mono(ctx, 9);
         ctx.fillStyle = INK3;
-        ctx.fillText(sym === LAMBDA ? 'NO ARC CONSUMES λ — FREE MOVE' : 'READ', W * 0.32 - 40, 126);
+        ctx.fillText(sym === LAMBDA ? 'NO ARC CONSUMES λ, FREE MOVE' : 'READ', W * 0.32 - 40, 126);
         // decision clock
         const frac = Math.max(0, s.clock / s.clockMax);
         ctx.fillStyle = 'rgba(255,255,255,0.1)';
