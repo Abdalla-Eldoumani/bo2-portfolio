@@ -1,9 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import {
-  education,
-  experiences,
-  getCurrentExperience,
-} from '@/lib/data/experience';
+import { education, experiences } from '@/lib/data/experience';
 import { loadout } from '@/lib/data/skills';
 import { navigation } from '@/lib/data/navigation';
 
@@ -13,15 +9,8 @@ describe('experience data', () => {
     expect(education.degree).toBe('B.Sc. Honours Computer Science');
   });
 
-  it('resolves the open-ended role as current (PRESENT)', () => {
-    const current = getCurrentExperience();
-    expect(current).toBeDefined();
-    expect(current?.duration).toContain('Present');
-    expect(current?.role).toBe('Undergraduate Researcher');
-  });
-
-  it('orders the ladder newest-first with the current role on top', () => {
-    expect(experiences[0].duration).toContain('Present');
+  it('puts the role that started last on top', () => {
+    expect(experiences[0].duration).toBe('May 2026 – August 2026');
     expect(experiences[experiences.length - 1].duration).toContain('2021');
   });
 });
