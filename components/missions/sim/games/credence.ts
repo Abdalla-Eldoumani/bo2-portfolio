@@ -124,7 +124,7 @@ export function posteriorHunt(fx: Fx, veteran = false): Game {
     s.sigma = 42;
     s.lastJumpAt = s.t;
     for (let i = 0; i < BUCKETS; i++) hist[i] *= 0.35;
-    fx.announce('REGIME SHIFT', 'THE POSTERIOR MOVED — RESAMPLE');
+    fx.announce('REGIME SHIFT', 'THE POSTERIOR MOVED, RESAMPLE');
     evs.push({ kind: 'milestone', label: 'REGIME SHIFT' });
     fx.shake(3);
   };
@@ -269,7 +269,7 @@ export function posteriorHunt(fx: Fx, veteran = false): Game {
 
       mono(ctx, 10);
       ctx.fillStyle = INK3;
-      ctx.fillText('TIGHT AND RIGHT PAYS — TIGHT AND WRONG STINGS', W / 2 - 152, H - 20);
+      ctx.fillText('TIGHT AND RIGHT PAYS, TIGHT AND WRONG STINGS', W / 2 - 152, H - 20);
     },
 
     score: () => s.pts,
