@@ -9,9 +9,8 @@ describe('experience data', () => {
     expect(education.degree).toBe('B.Sc. Honours Computer Science');
   });
 
-  it('puts the role that started last on top', () => {
-    expect(experiences[0].duration).toBe('May 2026 – August 2026');
-    expect(experiences[experiences.length - 1].duration).toContain('2021');
+  it('puts the job I still have on top', () => {
+    expect(experiences.map((e) => e.duration.endsWith('Present'))).toEqual([true, false, false, false, false]);
   });
 });
 
