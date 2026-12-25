@@ -41,7 +41,7 @@ const BOOT_STAGES = [
 // Userspace beats mirror what AEOS actually runs (see lib/data/projects).
 const USER_PROCS = [
   'ELF load → EL0',
-  'spawn: shell (30 cmds)',
+  'spawn: shell (31 cmds)',
   'spawn: editor (vim keys)',
   'spawn: tetris',
   'compositor @ 30 FPS',
