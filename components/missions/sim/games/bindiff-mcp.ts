@@ -173,7 +173,7 @@ export function binDiff(fx: Fx, veteran = false): Game {
       fx.text(
         W / 2,
         H / 2 - 66,
-        saidDiff === null ? 'TIME' : saidDiff ? 'FALSE POSITIVE' : `MISSED — ${card.hint}`,
+        saidDiff === null ? 'TIME' : saidDiff ? 'FALSE POSITIVE' : `MISSED: ${card.hint}`,
         { color: RED },
       );
       evs.push({ kind: 'hazard', label: saidDiff ? 'FALSE POSITIVE' : 'DRIFT MISSED' });
@@ -185,7 +185,7 @@ export function binDiff(fx: Fx, veteran = false): Game {
       evs.push({ kind: 'milestone', label: 'SURGICAL DIFFS' });
     } else if (s.tier === 2 && s.judged >= 14) {
       s.tier = 3;
-      fx.announce('STRIPPED BINARY', 'NO SYMBOLS — READ THE BYTES');
+      fx.announce('STRIPPED BINARY', 'NO SYMBOLS, READ THE BYTES');
       evs.push({ kind: 'milestone', label: 'STRIPPED BINARY' });
     }
     deal();
