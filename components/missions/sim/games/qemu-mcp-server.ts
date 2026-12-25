@@ -235,7 +235,7 @@ export function snapshot(fx: Fx, veteran = false): Game {
       ctx.fillRect(0, 0, W, H);
       mono(ctx, 9);
       ctx.fillStyle = INK3;
-      ctx.fillText('QMP SOCKET LIVE — SNAPSHOT CLEAN, ROLL BACK THE CRASHES', 16, 52);
+      ctx.fillText('QMP SOCKET LIVE: SNAPSHOT CLEAN, ROLL BACK THE CRASHES', 16, 52);
 
       s.vms.forEach((vm, i) => {
         const x = panelX(i);
@@ -267,7 +267,7 @@ export function snapshot(fx: Fx, veteran = false): Game {
         ctx.fillText(
           vm.state === 'running' ? '● RUNNING'
           : vm.state === 'glitch' ? '▲ GLITCHING'
-          : vm.state === 'crashed' ? (vm.graceT > 0 ? '✕ CRASHED — ROLL BACK!' : '✕ CRASHED')
+          : vm.state === 'crashed' ? (vm.graceT > 0 ? '✕ CRASHED, ROLL BACK!' : '✕ CRASHED')
           : '… REBOOT',
           x + 10,
           PANEL_Y + 42,
@@ -324,7 +324,7 @@ export function snapshot(fx: Fx, veteran = false): Game {
       ctx.fillText(`TASKS SHIPPED ${s.tasks}`, 16, H - 16);
       mono(ctx, 9);
       ctx.fillStyle = INK3;
-      ctx.fillText('TAP TOP OF A GUEST — SNAPSHOT · TAP BOTTOM — ROLLBACK', W - 340, H - 14);
+      ctx.fillText('TAP TOP OF A GUEST: SNAPSHOT · TAP BOTTOM: ROLLBACK', W - 340, H - 14);
     },
 
     score: () => s.pts,
