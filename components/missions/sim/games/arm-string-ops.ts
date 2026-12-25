@@ -101,7 +101,7 @@ export function vectorPass(fx: Fx, veteran = false): Game {
       if (broken >= 3) evs.push({ kind: 'combo-break', value: broken });
       fx.shake(3.5);
       s.flashGood = false;
-      fx.text(W / 2, LANE_Y - 40, 'FAULT — MALFORMED BYTE IN VECTOR −3', { color: RED });
+      fx.text(W / 2, LANE_Y - 40, 'FAULT: MALFORMED BYTE IN VECTOR −3', { color: RED });
       evs.push({ kind: 'hazard', label: 'FAULT' });
       return;
     }
@@ -191,7 +191,7 @@ export function vectorPass(fx: Fx, veteran = false): Game {
 
       mono(ctx, 9);
       ctx.fillStyle = INK3;
-      ctx.fillText('NEON REGISTER — 16 LANES', 44, LANE_Y - 28);
+      ctx.fillText('NEON REGISTER, 16 LANES', 44, LANE_Y - 28);
 
       for (let k = 0; k < LANES; k++) {
         const x = laneX(k);
@@ -222,14 +222,14 @@ export function vectorPass(fx: Fx, veteran = false): Game {
       ctx.fillRect(44, LANE_Y + 46, (LANES * 40 - 8) * frac, 4);
       mono(ctx, 9);
       ctx.fillStyle = frac > 0.85 ? RED : INK3;
-      ctx.fillText(`${s.buf.length}/16${frac > 0.85 ? ' — STALL IMMINENT' : ''}`, 44, LANE_Y + 64);
+      ctx.fillText(`${s.buf.length}/16${frac > 0.85 ? ', STALL IMMINENT' : ''}`, 44, LANE_Y + 64);
 
       display(ctx, 16);
       ctx.fillStyle = OC;
-      ctx.fillText('SPACE / TAP DOWN HERE — NEON PASS (ALL LANES AT ONCE)', 130, H - 52);
+      ctx.fillText('SPACE / TAP DOWN HERE: NEON PASS (ALL LANES AT ONCE)', 130, H - 52);
       mono(ctx, 10);
       ctx.fillStyle = TEAL;
-      ctx.fillText('RED BYTES POISON THE PASS — ← → + ↓ / TAP THEM FOR THE SCALAR FIX', 130, H - 28);
+      ctx.fillText('RED BYTES POISON THE PASS, ← → + ↓ / TAP THEM FOR THE SCALAR FIX', 130, H - 28);
     },
 
     score: () => s.pts,
