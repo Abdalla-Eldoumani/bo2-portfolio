@@ -3,20 +3,12 @@ import { ScreenShell } from '@/components/chrome/screen-shell';
 import { Channels } from '@/components/comms/channels';
 import { FieldStatus } from '@/components/comms/field-status';
 import { contact } from '@/lib/data/contact';
-import { siteConfig } from '@/lib/site-config';
 
 export const metadata: Metadata = {
   title: 'Comms',
   description:
-    "Email, GitHub and LinkedIn. I graduate in June 2027 and I'm looking for a new grad software role.",
+    "Email, my portfolio, GitHub and LinkedIn. I graduate in June 2027 and I'm looking for a new grad software role.",
 };
-
-/*
-  Comms — sparse by design; the scene breathes. SECURE CHANNELS (email
-  pre-selected) + FIELD STATUS rail; the site footer band (identity left,
-  inspiration/legal note right) lives here. The red mast beacon is the only
-  red on screen (2s blink, stripped under reduced motion).
-*/
 
 export default function CommsPage() {
   return (
@@ -47,7 +39,6 @@ export default function CommsPage() {
             <div className="panel rise" style={{ '--i': 1 } as React.CSSProperties}>
               <div className="panel-header">
                 <span>SECURE CHANNELS</span>
-                <span>3 OPEN</span>
               </div>
               <div className="p-2.5">
                 <Channels />
@@ -74,7 +65,7 @@ export default function CommsPage() {
         {/* Site footer band */}
         <footer className="mt-auto flex flex-col gap-2 border-t border-white/[0.08] pt-4 sm:flex-row sm:items-start sm:justify-between sm:gap-10 lg:mt-16">
           <span className="max-w-[46ch] font-mono text-[10px] leading-relaxed tracking-[0.06em] text-ink-3">
-            {siteConfig.name.toUpperCase()} · {contact.colophon.builtWith.toUpperCase()}
+            {contact.colophon.builtWith}
           </span>
           <span className="max-w-[52ch] font-mono text-[10px] leading-relaxed tracking-[0.04em] text-ink-3 sm:text-right">
             {contact.colophon.originalWork}
