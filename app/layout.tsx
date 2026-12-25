@@ -44,18 +44,19 @@ const mono = localFont({
   display: "swap",
 });
 
+const title = `The Black Ops 2 menus in the browser, by ${siteConfig.name}`;
 const description =
-  "Twenty projects, from an operating system kernel to web apps, on a portfolio that looks like the Black Ops 2 menus. Each project comes with a small game.";
+  "The Black Ops 2 menus rebuilt in the browser, with a small game for each of my twenty projects.";
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
   title: {
-    default: `${siteConfig.name}, ${siteConfig.jobTitle}`,
+    default: title,
     template: `%s | ${siteConfig.name}`,
   },
   description,
-  applicationName: `${siteConfig.name}, Portfolio`,
-  authors: [{ name: siteConfig.name, url: siteConfig.url }],
+  applicationName: title,
+  authors: [{ name: siteConfig.name, url: siteConfig.portfolio }],
   creator: siteConfig.name,
   keywords: [
     "Abdalla Eldoumani",
@@ -72,18 +73,19 @@ export const metadata: Metadata = {
     "Black Ops 2 portfolio",
     "gamified portfolio",
   ],
-  alternates: { canonical: "/" },
+  // Relative, so each screen points at itself.
+  alternates: { canonical: "./" },
   openGraph: {
-    title: `${siteConfig.name}, ${siteConfig.jobTitle}`,
+    title,
     description,
     url: siteConfig.url,
-    siteName: `${siteConfig.name}, Portfolio`,
+    siteName: title,
     type: "website",
     locale: "en_CA",
   },
   twitter: {
     card: "summary_large_image",
-    title: `${siteConfig.name}, ${siteConfig.jobTitle}`,
+    title,
     description,
   },
   robots: {
@@ -98,9 +100,6 @@ export const viewport: Viewport = {
   themeColor: "#0a0f13",
 };
 
-// Static Person + WebSite graph for search engines. Every field is a
-// compile-time constant from siteConfig / public facts, so serializing it
-// into dangerouslySetInnerHTML carries no untrusted input.
 const graphLd = {
   "@context": "https://schema.org",
   "@graph": [
@@ -108,7 +107,7 @@ const graphLd = {
       "@type": "Person",
       "@id": `${siteConfig.url}/#person`,
       name: siteConfig.name,
-      url: siteConfig.url,
+      url: siteConfig.portfolio,
       email: `mailto:${siteConfig.email}`,
       jobTitle: siteConfig.jobTitle,
       sameAs: [siteConfig.github, siteConfig.linkedin],
@@ -137,9 +136,8 @@ const graphLd = {
       "@type": "WebSite",
       "@id": `${siteConfig.url}/#website`,
       url: siteConfig.url,
-      name: `${siteConfig.name}, Portfolio`,
-      description:
-        "A software developer's portfolio that looks like the Black Ops 2 menus, with no game assets in it.",
+      name: title,
+      description,
       publisher: { "@id": `${siteConfig.url}/#person` },
     },
   ],
