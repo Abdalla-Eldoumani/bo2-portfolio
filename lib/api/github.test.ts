@@ -169,6 +169,35 @@ describe('getGitHubStats', () => {
     expect(stats.recent.some((r) => r.type === 'MysteryEvent')).toBe(true);
   });
 
+  it('leaves out branches, so a deleted branch never reads as a deleted repo', async () => {
+    const event = (id: number, type: string, ref_type: string) => ({
+      id,
+      type,
+      repo: { name: `Abdalla-Eldoumani/${id}` },
+      payload: { ref_type },
+      created_at: '2026-12-24T00:00:00Z',
+    });
+    stubByUrl({
+      users: ok(validUser),
+      repos: ok(validRepos),
+      events: ok([
+        event(1, 'DeleteEvent', 'branch'),
+        event(2, 'CreateEvent', 'branch'),
+        event(3, 'CreateEvent', 'repository'),
+        event(4, 'CreateEvent', 'tag'),
+        ...validEvents,
+      ]),
+    });
+
+    const stats = await getGitHubStats();
+
+    expect(stats.recent.map((row) => row.repo)).toEqual([
+      'Abdalla-Eldoumani/3',
+      'Abdalla-Eldoumani/a',
+      'Abdalla-Eldoumani/b',
+    ]);
+  });
+
   it('caps recent at 6 rows when the events payload is larger', async () => {
     const many = Array.from({ length: 8 }, (_, i) => ({
       id: i,
