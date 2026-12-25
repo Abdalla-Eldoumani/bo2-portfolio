@@ -40,7 +40,7 @@ const REGIMES: Regime[] = [
 
 type News = { headline: string; move: number };
 const NEWS_UP = [
-  'EARNINGS BEAT — GUIDANCE RAISED',
+  'EARNINGS BEAT, GUIDANCE RAISED',
   'RATE CUT WHISPERS SPREAD',
   'SURPRISE BUYBACK ANNOUNCED',
 ];
@@ -259,7 +259,7 @@ export function marketRun(fx: Fx, veteran = false): Game {
       ctx.fillText(`PRICE $${last.toFixed(2)}`, x0, 64);
       ctx.fillStyle = s.holding ? OC : INK3;
       ctx.fillText(
-        s.holding ? `HOLDING FROM $${s.entry.toFixed(2)} — ↵ SELL` : '↵ BUY',
+        s.holding ? `HOLDING FROM $${s.entry.toFixed(2)}, ↵ SELL` : '↵ BUY',
         x0 + 150,
         64,
       );
