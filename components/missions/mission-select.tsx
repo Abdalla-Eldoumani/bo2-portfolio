@@ -133,7 +133,7 @@ function Brief({
                   {c.split(' ')[0]}
                 </div>
                 <div className="font-label text-[10.5px] font-semibold tracking-[0.08em] text-ink-3">
-                  {c.split(' ').slice(1).join(' ').toUpperCase() || 'VERIFIED'}
+                  {c.split(' ').slice(1).join(' ').toUpperCase()}
                 </div>
               </div>
             ))}
@@ -355,6 +355,8 @@ export function MissionSelect() {
         {career?.arcade ? (
           <button
             type="button"
+            role="option"
+            aria-selected={false}
             onClick={() => {
               sfxOpen();
               setWormOpen(true);
@@ -377,7 +379,8 @@ export function MissionSelect() {
         ) : (
           <button
             type="button"
-            aria-label="Next op in development"
+            role="option"
+            aria-selected={false}
             onClick={() => {
               sfxMove();
               if (decrypt >= 2) {
