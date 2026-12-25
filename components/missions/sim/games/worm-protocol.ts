@@ -254,7 +254,7 @@ export function wormProtocol(fx: Fx, veteran = false): Game {
       }
       mono(ctx, 9);
       ctx.fillStyle = INK3;
-      ctx.fillText('THE EDGES WRAP — YOUR TAIL DOES NOT FORGIVE', W - 300, H - 14);
+      ctx.fillText('THE EDGES WRAP, YOUR TAIL DOES NOT FORGIVE', W - 300, H - 14);
     },
 
     score: () => s.pts,
