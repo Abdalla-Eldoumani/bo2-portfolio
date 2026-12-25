@@ -1,9 +1,7 @@
 # Make it yours
 
-The repo is meant to be forked and reskinned into *your* portfolio. There
-is no config wizard; the site is small enough to edit directly, and all
-content is concentrated in `lib/data/`. No contribution needed back -
-take it and go build.
+You can fork this and turn it into your own. There's no setup script. The site
+is small enough to edit by hand, and nearly all the text is in `lib/data/`.
 
 ## 1. Identity
 
@@ -14,24 +12,23 @@ take it and go build.
 
 ## 2. Content
 
-Work through `lib/data/` file by file (see [data.md](data.md)). The
+Work through `lib/data/` file by file. The
 vitest suite (`npm run test`) encodes counts and rules about *this*
 site's content - update the tests alongside the data; they are meant to
 be edited, not deleted.
 
 ## 3. Art
 
-Replace everything under `public/art/` with your own set following the
-grammar in [art.md](art.md). Project art is statically imported in
+Everything under `public/art/` is SVG drawn for this site. Replace it with your
+own set. The portrait is a photo posterized to five tones, and that's what makes
+it look like game art. Project art is statically imported in
 `lib/data/projects.ts`, so TypeScript tells you exactly what is missing.
 Replace `public/resume.pdf` and the portrait, or remove their surfaces.
 
 ## 4. Games
 
-Each project deserves a sim that symbolizes it - that mapping is the
-charm. Write yours against the four-function contract in
-[field-sims.md](field-sims.md); the harness gives you the clock, input,
-HUD, grain and sound for free.
+A game is one file with four functions, and [field-sims.md](field-sims.md) goes
+through them. The clock, the input and the sound are already there.
 
 ## 5. Deploy
 
