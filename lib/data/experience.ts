@@ -10,7 +10,7 @@ export const experiences = [
     type: 'Academic',
     description: 'Two PURE Award projects over the summer.',
     achievements: [
-      'Led the AArch64 Playground, the ARM emulator our assembly course uses, with Prof. Joyeeta Barai and two collaborators.',
+      'Led the AArch64 Playground, the ARM emulator our assembly course uses, with Prof. Joyeeta Barai.',
       'With Prof. Sara Elsayed, compared two ways of handing out copies of a task to devices that might drop it. The proposed one dropped 35% fewer tasks than the published one.',
     ],
     skills: ['Rust', 'WebAssembly', 'Next.js', 'Python', 'Gurobi'],
