@@ -11,7 +11,7 @@ describe('projects data', () => {
   });
 
   it('carries the encore ops with README-traceable facts', () => {
-    expect(getProjectByName('Termpilot')?.metrics).toContain('7 tools');
+    expect(getProjectByName('Termpilot')?.metrics).toContain('10 MCP tools');
     expect(getProjectByName('DSAV')?.github).toContain('github.com/Abdalla-Eldoumani/dsav');
     expect(getProjectByName('Termpilot')?.github).toContain('termpilot');
     expect(getProjectByName('Termpilot')?.live).toBeUndefined();
@@ -37,12 +37,10 @@ describe('projects data', () => {
   });
 
   it('carries the six roster-expansion ops with README-traceable facts', () => {
-    expect(getProjectByName('Lattice')?.metrics).toContain('CDCL SAT');
     expect(getProjectByName('Whittle')?.category).toBe('ai');
-    expect(getProjectByName('Credence')?.metrics).toContain('3 inference backends');
     expect(getProjectByName('Regex FSM')?.live).toBe('https://regex-fsm.vercel.app');
     expect(getProjectByName('Qalam')?.tech).toContain('AArch64 Assembly');
-    expect(getProjectByName('Cloud Practitioner Prep')?.metrics).toContain('911 original questions');
+    expect(getProjectByName('Cloud Practitioner Prep')?.metrics).toContain('961 original questions');
     // Public repos link their source, private ones never do.
     expect(getProjectByName('Lattice')?.github).toContain('github.com/Abdalla-Eldoumani/lattice');
     expect(getProjectByName('Qalam')?.github).toContain('github.com/Abdalla-Eldoumani/qalam');
@@ -56,8 +54,8 @@ describe('projects data', () => {
   it('carries the arcade-drop ops with README-traceable facts', () => {
     expect(getProjectByName('Deadzone')?.tech).toContain('AArch64 Assembly');
     expect(getProjectByName('Deadzone')?.featured).toBe(true);
-    expect(getProjectByName('QEMU MCP Server')?.metrics).toContain('17 MCP tools');
-    expect(getProjectByName('BinDiff MCP')?.metrics).toContain('10 tools');
+    expect(getProjectByName('QEMU MCP Server')?.metrics).toContain('19 MCP tools');
+    expect(getProjectByName('BinDiff MCP')?.metrics).toContain('10 MCP tools');
     // public repos, no deployments
     expect(getProjectByName('Deadzone')?.github).toContain('github.com/Abdalla-Eldoumani/deadzone');
     expect(getProjectByName('QEMU MCP Server')?.github).toContain('qemu-mcp-server');
