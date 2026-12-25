@@ -107,6 +107,15 @@ async function safeJson(url: string): Promise<unknown> {
   }
 }
 
+// GitHub sends these for branches and tags too, and a row only names the repo.
+function isBranchOrTag(event: Record<string, unknown>): boolean {
+  if (event.type === 'DeleteEvent') return true;
+  return (
+    event.type === 'CreateEvent' &&
+    !(isRecord(event.payload) && event.payload.ref_type === 'repository')
+  );
+}
+
 // Resolves GitHubStats for the scoreboard and never throws to the caller. Three
 // surfaces (profile / repos / events) are fetched together and guarded
 // INDEPENDENTLY: a 403 / network / shape failure on one surface degrades only
@@ -152,7 +161,7 @@ export async function getGitHubStats(): Promise<GitHubStats> {
   // builds hrefs from the fixed github.com origin, so no payload-controlled link
   // target crosses the boundary. Capped at 6; unknown `type` strings are kept.
   const recent = eventsOk
-    ? rawEvents.slice(0, 6).map((event) => ({
+    ? rawEvents.filter((event) => !isBranchOrTag(event)).slice(0, 6).map((event) => ({
         id: String(event.id),
         type: event.type,
         repo: event.repo.name,
