@@ -3,14 +3,12 @@ import { join } from "node:path";
 import { ImageResponse } from "next/og";
 import { siteConfig } from "@/lib/site-config";
 
-// The share card — the lobby identity block rendered as a 1200x630 OG image.
-// Satori cannot read CSS custom properties or woff2, so scene colors are
-// inlined (globals.css stays the runtime token source) and the display face
-// loads from the vendored TTF copy of Agdasima 700.
+// The image renderer reads neither CSS variables nor woff2 fonts, so the colours
+// are written out here and the font is a TTF copy.
 
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
-export const alt = `${siteConfig.name}, ${siteConfig.jobTitle}. A portfolio that looks like the Black Ops 2 menus.`;
+export const alt = `${siteConfig.name}, ${siteConfig.jobTitle}. The Black Ops 2 menus rebuilt in the browser.`;
 
 export default async function OpenGraphImage() {
   const agdasima = await readFile(
@@ -57,34 +55,11 @@ export default async function OpenGraphImage() {
           }}
         />
 
-        {/* eyebrow */}
-        <div
-          style={{
-            display: "flex",
-            alignItems: "center",
-            gap: 16,
-            marginTop: 96,
-            marginLeft: 84,
-          }}
-        >
-          <div style={{ width: 44, height: 4, background: "#ff9600", display: "flex" }} />
-          <div
-            style={{
-              fontSize: 24,
-              letterSpacing: 6,
-              color: "#ff9c1e",
-              display: "flex",
-            }}
-          >
-            CLASSIFIED // PERSONNEL FILE
-          </div>
-        </div>
-
         {/* name */}
         <div
           style={{
             marginLeft: 84,
-            marginTop: 18,
+            marginTop: 112,
             fontSize: 148,
             lineHeight: 0.92,
             color: "#eef3f5",
@@ -171,9 +146,9 @@ export default async function OpenGraphImage() {
             letterSpacing: 3,
           }}
         >
-          <div style={{ display: "flex" }}>PRESS ENTER TO DEPLOY</div>
-          <div style={{ display: "flex", color: "#5f7280" }}>
-            SYSTEMS · COMPILERS · KERNELS · WEB
+          <div style={{ display: "flex" }}>THE BLACK OPS 2 MENUS, REBUILT IN THE BROWSER</div>
+          <div style={{ display: "flex", color: "#cfd9de" }}>
+            ABDALLAELDOUMANI.COM
           </div>
         </div>
       </div>
