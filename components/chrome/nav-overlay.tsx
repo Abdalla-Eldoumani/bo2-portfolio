@@ -1,16 +1,14 @@
 'use client';
 
 import { useEffect, useRef } from 'react';
-import { usePathname, useRouter } from 'next/navigation';
+import { useRouter } from 'next/navigation';
 import { navigation, lobbyItem } from '@/lib/data/navigation';
 import { sfxBack, sfxSelect } from '@/lib/sfx';
+import { useScreen } from '@/lib/use-screen';
 
 /*
-  Full-screen navigation overlay (the mobile ☰ MENU, per handoff: "☰ opens
-  the section menu as a full-screen filled-bar list"). A native <dialog> so
-  focus trapping, ESC-to-close and the top layer come free. Rows reuse the
-  site-wide menu-row selection language; the current screen carries the
-  filled bar.
+  The full-screen menu on phones. A native <dialog>, so it traps focus and
+  closes on ESC by itself.
 */
 
 export function NavOverlay({
@@ -21,7 +19,7 @@ export function NavOverlay({
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  const pathname = usePathname();
+  const pathname = useScreen();
   const router = useRouter();
 
   useEffect(() => {
