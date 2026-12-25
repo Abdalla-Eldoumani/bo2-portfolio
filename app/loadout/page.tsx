@@ -1,5 +1,7 @@
 import type { Metadata } from 'next';
+import Link from 'next/link';
 import { ScreenShell } from '@/components/chrome/screen-shell';
+import { projects } from '@/lib/data/projects';
 import { loadout } from '@/lib/data/skills';
 
 export const metadata: Metadata = {
@@ -7,14 +9,6 @@ export const metadata: Metadata = {
   description:
     'What I work with: systems languages first, then web and data, tools, and two wildcards.',
 };
-
-/*
-  Create a Class — the Pick 10 screen. Three columns at desktop:
-  PRIMARY + WILDCARDS · SECONDARY · PERKS. The allocation meter reads 10/10
-  (all picks committed); stat meters on the featured primary are qualitative
-  flavor (DEPTH/FLUENCY/BREADTH/RECENCY), never invented numerals.
-  Server component throughout — states are pure CSS hover/focus.
-*/
 
 // Presentation grouping of the perk list (data stays flat in lib/data).
 const PERK_TIERS: { label: string; names: string[] }[] = [
@@ -32,18 +26,13 @@ const PERK_TIERS: { label: string; names: string[] }[] = [
   },
 ];
 
-// Flavor meters for the featured primary — labels only, widths qualitative.
-const METERS: { label: string; pct: number }[] = [
-  { label: 'DEPTH', pct: 88 },
-  { label: 'FLUENCY', pct: 82 },
-  { label: 'BREADTH', pct: 64 },
-  { label: 'RECENCY', pct: 92 },
-];
+// C, C++ and C++17, and none of the other names that start with a C.
+const IN_C = projects.filter((p) => p.tech.some((t) => /^C(\+\+|$)/.test(t)));
 
 function AllocationMeter() {
   return (
     <div className="flex items-center gap-3">
-      <span className="font-label text-[12px] font-semibold tracking-[0.08em] text-ink-2">
+      <span className="hidden font-label text-[12px] font-semibold tracking-[0.08em] text-ink-2 sm:inline">
         ALLOCATION
       </span>
       <div className="flex gap-1" aria-hidden="true">
@@ -51,7 +40,7 @@ function AllocationMeter() {
           <span key={i} data-filled className="pip" />
         ))}
       </div>
-      <span className="font-display text-[26px] font-bold leading-none">
+      <span className="whitespace-nowrap font-display text-[26px] font-bold leading-none">
         <span className="text-orange-core">10</span>
         <span className="text-ink-3"> /10</span>
       </span>
@@ -99,7 +88,6 @@ export default function LoadoutPage() {
               <span>{String(primary.length).padStart(2, '0')}</span>
             </div>
             <div className="p-3.5">
-              {/* Featured primary: equipped, render slot + flavor meters. */}
               <div className="tile corner-tick relative p-3.5" data-selected>
                 <img
                   src="/art/renders/weapon-cpp.svg"
@@ -110,24 +98,18 @@ export default function LoadoutPage() {
                 <div className="mt-3 font-display text-[28px] font-bold uppercase leading-none text-ink">
                   {featured}
                 </div>
-                <div className="mt-3 grid grid-cols-2 gap-x-5 gap-y-2">
-                  {METERS.map((m) => (
-                    <div key={m.label}>
-                      <div className="mb-1 flex justify-between font-label text-[11px] font-semibold tracking-[0.08em] text-ink-3">
-                        <span>{m.label}</span>
-                      </div>
-                      <div className="meter-track h-[6px] w-full">
-                        <div
-                          className="meter-fill h-full"
-                          style={{ width: `${m.pct}%` }}
-                        />
-                      </div>
-                    </div>
+                <ul className="mt-3 flex flex-wrap gap-x-5 gap-y-2 border-t border-white/[0.08] pt-3">
+                  {IN_C.map((p) => (
+                    <li key={p.slug}>
+                      <Link
+                        href={`/missions?op=${p.slug}`}
+                        className="tap-target font-label text-[14px] font-semibold text-orange-core underline decoration-orange-frame underline-offset-4 hover:text-orange-hot"
+                      >
+                        {p.name}
+                      </Link>
+                    </li>
                   ))}
-                </div>
-                <div className="mt-3 border-t border-white/[0.08] pt-2 font-mono text-[10px] tracking-[0.06em] text-orange-core">
-                  EQUIPPED · CPSC 355 / PEREGRINE / AEOS
-                </div>
+                </ul>
               </div>
 
               {/* Remaining primaries + one locked slot. */}
