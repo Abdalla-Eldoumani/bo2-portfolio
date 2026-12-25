@@ -1,23 +1,13 @@
-// "Last synced" formatter for the GitHub scoreboard stamp. Pure: the output
-// derives only from the passed ISO timestamp (no clock read, no I/O), so it is
-// trivially testable and cache-safe.
-//
-// `locale` is a parameter because the server has no visitor locale; a caller
-// that knows one (from params, Accept-Language, or a client render) passes it.
-// Passing `undefined` uses the runtime default locale.
-export function formatSynced(iso: string, locale?: string): string {
+/**
+ * When the GitHub numbers were last read, in Calgary's time like the clocks on
+ * the site. The server's own time zone is UTC, and nothing on the page says so.
+ */
+export function formatSynced(iso: string): string {
   const date = new Date(iso);
   if (Number.isNaN(date.getTime())) return 'Unknown';
-  const options: Intl.DateTimeFormatOptions = {
+  return new Intl.DateTimeFormat('en-US', {
     dateStyle: 'medium',
     timeStyle: 'short',
-  };
-  // A malformed locale (e.g. an untrusted Accept-Language value) makes
-  // Intl.DateTimeFormat throw RangeError; fall back to the runtime default rather
-  // than crash the render this stamp is meant to keep alive.
-  try {
-    return new Intl.DateTimeFormat(locale, options).format(date);
-  } catch {
-    return new Intl.DateTimeFormat(undefined, options).format(date);
-  }
+    timeZone: 'America/Edmonton',
+  }).format(date);
 }
