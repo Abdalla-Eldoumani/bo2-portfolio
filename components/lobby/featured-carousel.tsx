@@ -99,7 +99,6 @@ export function FeaturedCarousel({
 
       <button
         type="button"
-        aria-label={`Open ${op.name} in Mission Select`}
         onClick={() => router.push(`/missions?op=${op.slug}`)}
         className="confirm-punch block w-full text-left"
       >
