@@ -7,23 +7,23 @@ import { experiences } from '@/lib/data/experience';
 export const metadata: Metadata = {
   title: 'Combat Record',
   description:
-    'The jobs behind the ranks, newest first: research, teaching, grading AI-written code, and mentoring.',
+    'The jobs behind the ranks: the AArch64 Playground, teaching, research, and grading AI-written code.',
 };
 
 const NUMERALS = ['V', 'IV', 'III', 'II', 'I'];
 
 const EMBLEMS: Record<string, string> = {
-  'rank-researcher': '/art/emblems/rank-5-researcher.svg',
+  'rank-lead': '/art/emblems/rank-5-researcher.svg',
   'rank-instructor': '/art/emblems/rank-4-instructor.svg',
-  'rank-specialist': '/art/emblems/rank-3-specialist.svg',
-  'rank-fellow': '/art/emblems/rank-2-fellow.svg',
-  'rank-mentor': '/art/emblems/rank-1-mentor.svg',
+  'rank-researcher': '/art/emblems/rank-3-specialist.svg',
+  'rank-specialist': '/art/emblems/rank-2-fellow.svg',
+  'rank-fellow': '/art/emblems/rank-1-mentor.svg',
 };
 
 // Presentational role qualifiers (ladder display only; data stays factual).
 const QUALIFIERS: Record<string, string> = {
-  'Undergraduate Researcher': 'TWO PURE AWARDS',
-  'Teaching Assistant': 'HEAD TA, CPSC 355',
+  'Head Teaching Assistant': 'CPSC 355',
+  'Undergraduate Researcher': 'PURE AWARD',
 };
 
 // September 2022 to June 2027 is 57 months, and 51 of them are done.
@@ -68,7 +68,7 @@ export default function RecordPage() {
                 exp={exp}
                 numeral={NUMERALS[i]}
                 qualifier={QUALIFIERS[exp.role]}
-                emblem={EMBLEMS[exp.insigniaId ?? ''] ?? EMBLEMS['rank-mentor']}
+                emblem={EMBLEMS[exp.insigniaId ?? ''] ?? EMBLEMS['rank-fellow']}
                 top={i === 0}
               />
             ))}
@@ -94,7 +94,7 @@ export default function RecordPage() {
                     {current.role.toUpperCase()}
                   </div>
                   <div className="mt-1 font-mono text-[10.5px] tracking-[0.1em] text-ink-2">
-                    5 RANKS SINCE 2021
+                    5 RANKS SINCE 2024
                   </div>
                 </div>
               </div>
@@ -137,8 +137,8 @@ export default function RecordPage() {
               </div>
 
               <p className="mt-5 border-t border-white/[0.08] pt-3 font-mono text-[9.5px] leading-relaxed tracking-[0.04em] text-ink-3">
-                EMBLEM KEY: V GOLD = RESEARCHER · IV SILVER = INSTRUCTOR · III
-                BLUE = SPECIALIST · II RED = FELLOW · I OLIVE = MENTOR
+                EMBLEM KEY: V GOLD = LEAD · IV SILVER = TEACHING · III BLUE =
+                RESEARCH · II RED = SPECIALIST · I OLIVE = FELLOW
               </p>
             </div>
           </div>
