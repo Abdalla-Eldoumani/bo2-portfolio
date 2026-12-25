@@ -2,8 +2,6 @@ import { defineConfig } from 'vitest/config';
 import { fileURLToPath } from 'node:url';
 import { basename } from 'node:path';
 
-// Unit-test config for the data/util layer. Tests run in `node` (no jsdom): the
-// code under test is server/pure library code, not DOM components.
 export default defineConfig({
   plugins: [
     // Next's webpack/turbopack loader turns an image import into a
@@ -28,7 +26,7 @@ export default defineConfig({
   ],
   test: {
     environment: 'node',
-    include: ['lib/**/*.test.ts'],
+    include: ['{lib,components}/**/*.test.{ts,tsx}'],
     alias: {
       // Neutralize the RSC-only guard so a `import 'server-only'` module can be
       // imported under node without throwing. Test-scope only; the production
